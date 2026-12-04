@@ -1,0 +1,14 @@
+{
+  "name": "qianjia-zhijian-1000home",
+  "version": "1.0.0",
+  "private": true,
+  "description": "千家智建 1000home.com — 智慧建筑垂直大模型与空间智能体服务平台 (Vercel Ready Demo)",
+  "scripts": {
+    "dev": "npx serve public -l 3000",
+    "start": "npx serve public -l 3000",
+    "test": "node scripts/verify-demo.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
