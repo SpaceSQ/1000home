@@ -1,5 +1,6 @@
 // ============================================================================
 // 千家智建 1000home.com — 全站频道骨架与交互弹窗挂载层 (UI Shell Layer)
+// 含新增频道：【详细报价清单库 (12份)】（3×3行业多档报价 + 3份原厂/本地集成响应报价）
 // ============================================================================
 (function () {
   var root = document.getElementById("qjAppRoot");
@@ -37,19 +38,22 @@
       <nav class="main-nav">
         <button class="nav-btn active" data-view="home" onclick="appNav('home')">首页总览</button>
         <button class="nav-btn" data-view="studio" onclick="appNav('studio')">
-          AI方案与图纸工坊 <span class="nav-badge">免费出方案</span>
+          AI方案与图纸 <span class="nav-badge">免费出方案</span>
         </button>
-        <button class="nav-btn" data-view="ecosystem" onclick="appNav('ecosystem')">品牌与集成商库</button>
+        <button class="nav-btn" data-view="quotes" onclick="appNav('quotes')">
+          详细报价清单库 <span class="nav-badge gold">12份明细</span>
+        </button>
+        <button class="nav-btn" data-view="ecosystem" onclick="appNav('ecosystem')">品牌与集成商</button>
         <button class="nav-btn" data-view="matchmaking" onclick="appNav('matchmaking')">
           项目需求对接 <span class="nav-badge emerald" id="navRfxBadge">1单/3响应</span>
         </button>
-        <button class="nav-btn" data-view="agent" onclick="appNav('agent')">AI智能体 &amp; 专家</button>
+        <button class="nav-btn" data-view="agent" onclick="appNav('agent')">AI智能体&amp;专家</button>
         <button class="nav-btn" data-view="pricing" onclick="appNav('pricing')">
           会员订阅 <span class="nav-badge gold">$5,000/年</span>
         </button>
         <button class="nav-btn" data-view="user-admin" onclick="appNav('user-admin')">用户后台</button>
-        <button class="nav-btn" data-view="sys-admin" onclick="appNav('sys-admin')">管理员后台</button>
-        <button class="nav-btn" data-view="help" onclick="appNav('help')">帮助系统</button>
+        <button class="nav-btn" data-view="sys-admin" onclick="appNav('sys-admin')">管理后台</button>
+        <button class="nav-btn" data-view="help" onclick="appNav('help')">帮助</button>
       </nav>
 
       <div class="header-actions" id="headerAuthArea"></div>
@@ -67,11 +71,11 @@
               面向全球商业与公共建筑的<br /><em>智慧建筑垂直大模型</em>与空间智能体平台
             </h2>
             <p class="hero-desc">
-              在线输入建筑需求，秒级获取符合国标强条与国际 LEED/WELL 标准的<strong>免费智慧建筑设计方案、建筑外观与智能化点位平面图、阳光市场估价</strong>，精准匹配优选供应厂商品牌与本地 TOP3 系统集成服务商，并持续护航建成后 ESG 节能降碳运营。
+              在线输入建筑需求，秒级获取符合国标强条与国际 LEED/WELL 标准的<strong>免费智慧建筑设计方案、建筑外观与智能化点位平面图、12份全量产品与配件级详细报价清单</strong>，精准匹配优选供应厂商品牌与本地 TOP3 系统集成服务商，并持续护航建成后 ESG 节能降碳运营。
             </p>
             <div class="hero-cta-row">
               <button class="btn btn-primary btn-lg" onclick="appNav('studio')">⚡ 在线提交项目需求 · 免费获取设计方案</button>
-              <button class="btn btn-gold btn-lg" onclick="openPayModal('pro_usd')">💎 购买年度顾问会员 ($5,000/年)</button>
+              <button class="btn btn-gold btn-lg" onclick="appNav('quotes')">📋 审阅 12 份详细产品报价清单 (220项明细)</button>
               <button class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="appNav('matchmaking')">🤝 进入【项目需求对接】响应大厅</button>
             </div>
             <div class="stats-strip">
@@ -85,25 +89,37 @@
           <div class="hero-quick-panel">
             <h3>
               <span>🎯 三个典型行业需求 DEMO 一键体验</span>
-              <span class="tag tag-green">含外观图+智能化平面图</span>
+              <span class="tag tag-green">含外观+平面图+3×3报价单</span>
             </h3>
             <div class="preset-scenario-card" onclick="selectStudioPreset('commercial', true, 'overview')">
               <h4><span>🏢 场景一：超高层写字楼与商业综合体</span><span style="color:#38bdf8;">12.8万㎡ →</span></h4>
-              <p>广州琶洲·粤港澳数智金融中心 | 霍尼韦尔/海尔BA + 康普万兆 + 达实人脸派梯 + 广州3强集成商</p>
+              <p>广州琶洲·粤港澳数智金融中心 | 霍尼韦尔/海尔BA + 康普万兆 + 达实人脸派梯 + 经济/推荐/旗舰3档报价</p>
             </div>
             <div class="preset-scenario-card" onclick="selectStudioPreset('hospital', true, 'overview')">
               <h4><span>🏥 场景二：大型三甲综合智慧医院</span><span style="color:#34d399;">9.6万㎡ →</span></h4>
-              <p>广州国际智慧医疗医学中心 | 24间百级洁净手术室压差自控 + 视声GVS医护对讲 + 康普屏蔽布线</p>
+              <p>广州国际智慧医疗医学中心 | 24间百级洁净手术室压差自控 + 视声GVS医护对讲 + 康普全屏蔽布线</p>
             </div>
             <div class="preset-scenario-card" onclick="selectStudioPreset('park', true, 'overview')">
               <h4><span>🌱 场景三：近零碳 AI 智算与科创产业园</span><span style="color:#fbbf24;">16.5万㎡ →</span></h4>
               <p>大湾区/天府近零碳科创总部园 | 海尔磁悬浮冷站 + 欢联机房预端接光配 + 施耐德碳直测 + 公寓智控</p>
             </div>
             <div style="font-size:11.5px;color:#94a3b8;margin-top:8px;text-align:center;">
-              点击任一行业卡片，即刻查看建筑外观效果图、带智能化设计点位的平面图、产品清单与推荐集成商
+              点击任一行业卡片，即刻查看建筑外观效果图、带智能化设计点位的平面图、细化产品清单与推荐集成商
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 新增：首页 12 份详细产品清单快捷导航矩阵 -->
+      <div class="card" style="margin-bottom:24px;border-left:5px solid #d97706;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">📋 12 份工程级详细产品配置与阳光报价清单库（3×3 行业三档方案报价 + 3 份正式响应报价）</h3>
+            <p class="section-subtitle">逐项列明主设备【品牌 + 系统解决方案子品牌/产品线】、配件辅材【国产 / 进口】宽泛标签，以及关键技术指标与国际/国家标准（共 220 条工程细目）</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="appNav('quotes')">进入全屏报价清单中心 →</button>
+        </div>
+        <div id="homeQuotesQuickGrid"></div>
       </div>
 
       <div class="card" style="margin-bottom:24px;">
@@ -173,7 +189,7 @@
       <div class="studio-layout">
         <div class="card">
           <h3 class="card-title" style="margin-bottom:6px;">📝 在线提交智能建筑项目需求</h3>
-          <p class="section-subtitle" style="margin-bottom:14px;">一键切换三大行业预设，或调整面积与配置档次实时重新测算</p>
+          <p class="section-subtitle" style="margin-bottom:14px;">一键切换三大行业预设与三档配置（3×3 共 9 套细化清单实时联动）</p>
 
           <div class="form-label">快速载入三大行业典型需求模板：</div>
           <div class="scenario-tabs">
@@ -205,8 +221,8 @@
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">配置优化档次（模拟运行与比选）</label>
-              <select id="inpTier" class="form-control">
+              <label class="form-label">配置优化档次（实时切换经济/推荐/旗舰三档真实子产品线清单）</label>
+              <select id="inpTier" class="form-control" onchange="quickSwitchStudioTier(this.value)">
                 <option value="economic">经济实用优选档（严守强标底线 · 控制初投资）</option>
                 <option value="standard" selected>绿色高效推荐档（帕累托最优 · 3年节能回本）</option>
                 <option value="flagship">国际旗舰标杆档（LEED v5白金 / WELL金级顶配）</option>
@@ -217,13 +233,44 @@
               <textarea id="inpDesc" rows="4" class="form-control"></textarea>
             </div>
             <button type="button" class="btn btn-primary" style="width:100%;padding:11px;" onclick="runAiSchemeGenerator()">
-              🧠 启动千家智建垂类大模型 · 生成方案与智能化平面图
+              🧠 启动千家智建垂类大模型 · 生成方案与细化报价单
             </button>
           </div>
         </div>
 
         <div id="studioArtifactsCanvas"></div>
       </div>
+    </section>
+
+    <!-- ==================== 新增频道：12 份工程级详细产品报价清单库 ==================== -->
+    <section id="view-quotes" class="view-section">
+      <div class="card" style="margin-bottom:20px;background:linear-gradient(95deg,#071936 0%,#0f294a 58%,#1e3a8a 100%);color:#fff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="tag tag-gold">共 12 份独立详细报价清单 · 220 条工程细目</span>
+              <span class="tag tag-green">千家方快3 &amp; 报价优选 38.6万+ 工程真值推理</span>
+            </div>
+            <h2 style="font-size:23px;margin-bottom:6px;">📊 千家智建工程级详细产品清单与阳光报价中心</h2>
+            <p style="color:#cbd5e1;font-size:13px;max-width:980px;line-height:1.65;">
+              涵盖<strong>三大行业典型需求模板 3×3 九份分档报价单</strong>及<strong>【项目需求对接】三份原厂/本地总集成响应报价单</strong>。清单严格执行三大编制准则：
+              ① 明确指出主设备<strong>品牌及系统解决方案子品牌/产品线</strong>；
+              ② 配件及未指明品牌辅材统一以<strong>【国产】、【进口】</strong>宽泛标签说明；
+              ③ 备注栏突出<strong>关键技术指标与国际/国家标准</strong>合规依据。
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-gold" onclick="exportAll12QuotesCsv()">⬇ 一键导出全部 12 份报价总表 (.CSV)</button>
+            <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="appNav('matchmaking')">前往项目需求对接大厅 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 份报价切换矩阵 (9 + 3) -->
+      <div id="quotesMatrixContainer" style="margin-bottom:20px;"></div>
+
+      <!-- 当前选中报价单的全量明细表渲染区 -->
+      <div id="activeQuoteDetailContainer"></div>
     </section>
 
     <!-- ==================== 频道 3：品牌产品库与集成服务商供应库 ==================== -->
@@ -268,10 +315,10 @@
       <div class="card" style="margin-bottom:20px;background:linear-gradient(90deg,#0a192f,#1e3a8a);color:#fff;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
           <div>
-            <span class="tag tag-gold" style="margin-bottom:6px;">业主直连原厂与本地TOP集成商 · 在线投递响应书</span>
+            <span class="tag tag-gold" style="margin-bottom:6px;">业主直连原厂与本地TOP集成商 · 在线投递响应书与分项报价清单</span>
             <h2 style="font-size:22px;margin-bottom:6px;">🤝 千家智建【项目需求对接】与在线响应中心</h2>
             <p style="color:#cbd5e1;font-size:13.5px;">
-              项目需求用户可一键向关联供应商品牌与本地推荐集成商发起对接；厂商与集成服务商可直接在线提交正式《项目响应书》！
+              项目需求用户可一键向关联供应商品牌与本地推荐集成商发起对接；厂商与集成服务商可在线提交正式《项目响应书》及逐项产品/工程量清单！
             </p>
           </div>
           <button class="btn btn-gold btn-lg" onclick="openLaunchRfxModal()">+ 发起新的【项目需求对接】</button>
@@ -287,23 +334,23 @@
           <div style="padding:14px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
             <div>
               <strong style="font-size:15.5px;color:#0a192f;">🤖 千家智建垂类大模型 AI 智能体（支持专家人工无缝介入）</strong>
-              <div style="font-size:12px;color:#64748b;">深度融合方快3/报价优选数据、GB 55024强条与九大品牌技术手册</div>
+              <div style="font-size:12px;color:#64748b;">深度融合方快3/报价优选数据、GB 55024强条与12份细化子产品线报价库</div>
             </div>
             <span class="tag tag-green">● 在线深度推理中</span>
           </div>
 
           <div style="padding:10px 16px;background:#eff6ff;border-bottom:1px solid #dbeafe;display:flex;gap:6px;flex-wrap:wrap;">
             <span style="font-size:12px;color:#1e40af;font-weight:600;line-height:26px;">快捷提问演示：</span>
-            <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('霍尼韦尔和海尔智能楼宇在12.8万㎡写字楼冷站与BA楼控中如何组合性价比最高？')">霍尼韦尔+海尔BA配单优化</button>
+            <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('霍尼韦尔WEBs-N4/Spyder和海尔MetaBuilding在12.8万㎡写字楼中如何组合性价比最高？')">霍尼韦尔+海尔BA配单优化</button>
             <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('广州推荐的佳都科技、高新兴、广东宏景科技三家集成商各自适合什么类型项目？')">广州三家集成商能力对比</button>
-            <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('康普与欢联综合布线如何在三甲医院与产业园项目中混搭配置？')">康普与欢联布线选型建议</button>
-            <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('既有商业建筑如何用施耐德和HDL做节能降碳改造并满足财会〔2025〕34号ESG要求？')">存量楼宇ESG降碳方案</button>
+            <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('康普SYSTIMAX与欢联ENJOYLink综合布线如何在三甲医院与产业园项目中混搭配置？')">康普与欢联布线选型建议</button>
+            <button class="btn btn-outline btn-sm" onclick="sendAgentQuestion('既有商业建筑如何用施耐德PME和HDL KNX做节能降碳改造并满足财会〔2025〕34号ESG要求？')">存量楼宇ESG降碳方案</button>
           </div>
 
           <div class="chat-messages" id="agentMessagesBox"></div>
 
           <div class="chat-input-bar">
-            <input id="agentChatInput" class="form-control" placeholder="输入您在方案设计、品牌报价、本地集成或存量ESG运维方面的任何问题..." onkeydown="if(event.key==='Enter')sendAgentQuestion()" />
+            <input id="agentChatInput" class="form-control" placeholder="输入您在方案设计、品牌子产品线报价、国产/进口配件选型或存量ESG运维方面的任何问题..." onkeydown="if(event.key==='Enter')sendAgentQuestion()" />
             <button class="btn btn-primary" onclick="sendAgentQuestion()">发送咨询</button>
           </div>
         </div>
@@ -354,7 +401,7 @@
           <div style="font-size:13px;color:#334155;display:grid;gap:8px;margin-bottom:20px;">
             <div>✓ 在线提交需求获取免费初步设计方案</div>
             <div>✓ 查看项目建筑外观与智能化平面图预览</div>
-            <div>✓ 查看产品配置清单与市场初步估价参考</div>
+            <div>✓ 在线浏览 12 份详细产品配置与市场初步估价参考</div>
             <div>✓ 浏览关联品牌与本地推荐集成服务商名单</div>
           </div>
           <button class="btn btn-outline" style="width:100%;" onclick="openAuthModal()">免费注册企业账号</button>
@@ -366,10 +413,10 @@
           <div style="font-size:32px;font-weight:800;color:#0a192f;margin-bottom:4px;">$5,000 <span style="font-size:14px;font-weight:600;color:#64748b;">USD / 年</span></div>
           <div style="font-size:12px;color:#059669;font-weight:600;margin-bottom:14px;">国内企业支持 ¥36,000 / 年人民币对公及专票结算</div>
           <div style="font-size:13px;color:#0f172a;display:grid;gap:8px;margin-bottom:20px;">
-            <div>✓ <strong>全年无限次</strong>使用垂类大模型进行方案设计与多档次模拟运行优化</div>
-            <div>✓ 自动精准匹配 <strong>3–5家最优供应商品牌</strong>与 <strong>1–3家本地集成服务商</strong></div>
-            <div>✓ <strong>一键导出全套五类文档</strong>：招标书、采购清单、询价表、采购合同、集成服务合同</div>
-            <div>✓ 在线发起<strong>【项目需求对接】</strong>收取原厂与集成商正式《响应书》</div>
+            <div>✓ <strong>全年无限次</strong>使用垂类大模型进行方案设计与经济/推荐/旗舰多档次比选</div>
+            <div>✓ 自动精准匹配 <strong>3–5家最优供应商品牌子产品线</strong>与 <strong>1–3家本地集成服务商</strong></div>
+            <div>✓ <strong>一键导出全套五类文档及Excel/CSV工程量报价清单</strong></div>
+            <div>✓ 在线发起<strong>【项目需求对接】</strong>收取原厂与集成商正式《响应书》与响应明细表</div>
             <div>✓ <strong>AI 智能体 + 方案设计专家团队</strong>协同深度答疑</div>
             <div>✓ 建成后定期<strong>运营维护检测评估与节能降碳/ESG合理化建议</strong></div>
           </div>
@@ -382,7 +429,7 @@
           <div style="font-size:30px;font-weight:800;color:#0a192f;margin-bottom:14px;">$28,000 <span style="font-size:13px;font-weight:500;color:#64748b;">USD / 年起</span></div>
           <div style="font-size:13px;color:#334155;display:grid;gap:8px;margin-bottom:20px;">
             <div>✓ 包含 Pro 年度会员全部核心权益（集团不限子账号席位）</div>
-            <div>✓ 集团专属加密项目库（Project Vault）与企业私有招采标准定制</div>
+            <div>✓ 集团专属加密项目库（Project Vault）与企业私有集采品牌战采库定制</div>
             <div>✓ 全集团存量楼宇季度 ESG 碳盘查报告（符合财会〔2025〕34号）</div>
             <div>✓ 国家级智库泰斗与首席专家上门顾问优先通道（¥10,000/天专属折扣）</div>
           </div>
@@ -432,19 +479,19 @@
         <div class="card">
           <h3 class="card-title" style="margin-bottom:12px;">📖 业主用户 5 分钟全流程使用指南</h3>
           <div style="font-size:13.5px;color:#334155;display:grid;gap:10px;">
-            <div><strong>第一步（免费获取方案与平面图）：</strong>在【AI方案与图纸工坊】选择所属建筑行业（商业写字楼/三甲医院/AI科创园）或输入项目面积与需求，垂类大模型自动输出六大智能化子系统方案、建筑外观图及带智能化设计点位的平面图、产品清单（BOM）与阳光市场估价。</div>
-            <div><strong>第二步（比选品牌与本地集成商）：</strong>查看系统关联的九大核心供应商品牌（霍尼韦尔、海尔智能楼宇、康普、欢联、海康威视、深圳达实、施耐德、HDL、视声）及本地优选三家集成服务商（如广州推荐：佳都科技、高新兴、广东宏景科技）。</div>
-            <div><strong>第三步（升级会员导出五类合同）：</strong>开通 $5,000/年顾问会员，一键导出完整的招标书、采购清单、采购询价表、采购合同、集成服务购买合同。</div>
+            <div><strong>第一步（免费获取方案与平面图）：</strong>在【AI方案与图纸工坊】选择所属建筑行业（商业写字楼/三甲医院/AI科创园）及经济/推荐/旗舰档次，垂类大模型自动输出六大智能化子系统方案、建筑外观图及带智能化设计点位的平面图。</div>
+            <div><strong>第二步（查阅 12 份详细产品清单）：</strong>在【详细报价清单库 (12份)】中逐行审阅三大行业 3×3 共 9 份方案清单与 3 份响应清单，清晰核对各主设备【品牌+子品牌/产品线】、配件辅材【国产/进口】标签及国际/国标技术指标备注。</div>
+            <div><strong>第三步（升级会员导出五类合同与CSV）：</strong>开通 $5,000/年顾问会员，一键导出完整的招标书、采购清单、采购询价表、采购合同、集成服务购买合同。</div>
             <div><strong>第四步（发起项目需求对接 &amp; 持续ESG运维）：</strong>点击【发起项目需求对接】，在线接收品牌厂商与本地集成商递交的《响应书》；项目建成后持续享受季度节能降碳与 ESG 检测评估。</div>
           </div>
         </div>
 
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:12px;">⚖️ 阳光定价原则与“杜绝低价恶意竞争”机制说明</h3>
+          <h3 class="card-title" style="margin-bottom:12px;">⚖️ 详细报价清单编制规范与“杜绝低价恶意竞争”说明</h3>
           <div style="font-size:13.5px;color:#334155;display:grid;gap:10px;">
-            <div>• <strong>什么是千家智建市场销售价格？</strong>入库品牌厂商按地区/行业/项目类型给出的价格并非裸成本价或内部渠道代理底价，而是包含合理研发利润、原厂技术服务与品牌溢价的健康市场销售价格。</div>
-            <div>• <strong>如何防止低价漏项倾销？</strong>系统基于千家“方快3”与“报价优选”数十万历史项目真值建模，强制要求统一成本拆解；偏离动态合理底线 -15% 的异常报价自动触发清标熔断。</div>
-            <div>• <strong>本地集成服务费如何确定？</strong>由千家智建依据项目点位规模与地区人工定额给出客观参考区间（通常为设备采购额的 12%–16%），最终由集成服务商、品牌厂商与业主用户透明商定。</div>
+            <div>• <strong>品牌与子产品线明确化：</strong>杜绝模糊笼统写“某知名品牌”，所有核心设备明确到系统解决方案子品牌/产品线（如康普 SYSTIMAX® GigaSPEED X10D® 与 NETCONNECT® 分级定价，霍尼韦尔 WEBs-N4™ / Spyder® Model 7 与 Model 5 分档选型）。</div>
+            <div>• <strong>配件辅材宽泛产地标签：</strong>对于阀门、精密特殊传感器、高速光模块、硬盘、桥架管槽、锁具机柜等配件及未指明特定品牌项，严格以【国产】、【进口】宽泛等级标签透明呈现，方便招标阶段公平询比价。</div>
+            <div>• <strong>技术指标与强标锚定：</strong>每一分项均在备注中锁定硬核技术参数与 GB 55024-2022、ASHRAE 36、ISO/IEC 11801、财会〔2025〕34号等国标/国际标准，防止低价减配偷换规格。</div>
           </div>
         </div>
       </div>
@@ -456,7 +503,7 @@
         </p>
         <div class="ai-trace-box" style="margin-bottom:0;">
           <div>• Web 核心工作台：https://1000home.com</div>
-          <div>• 核心智能体服务能力：智慧建筑方案生成 · 九大品牌帕累托寻优估价 · 本地3强集成商匹配 · 在线响应书对接 · 存量ESG碳排诊断</div>
+          <div>• 核心智能体服务能力：智慧建筑方案生成 · 12份细化子产品线BOM估价 · 本地3强集成商匹配 · 在线响应书对接 · 存量ESG碳排诊断</div>
           <div>• 全球运营总部：中国·成都高新区（千家智建联合本地设计供应链冯总团队、集成服务鞠总团队共创）</div>
         </div>
       </div>
@@ -619,9 +666,9 @@
     </div>
   </div>
 
-  <!-- 弹窗 5：五类工程文档在线预览 -->
+  <!-- 弹窗 5：五类工程文档与标准报价单在线预览 -->
   <div id="docModal" class="modal-backdrop">
-    <div class="modal-card" style="max-width:780px;">
+    <div class="modal-card" style="max-width:860px;">
       <div class="card-header">
         <h3 class="card-title" id="docModalTitle">工程招采文档预览</h3>
         <div style="display:flex;gap:8px;">
@@ -629,7 +676,7 @@
           <button class="btn btn-outline btn-sm" onclick="closeDocModal()">✕ 关闭</button>
         </div>
       </div>
-      <pre id="docModalContent" style="background:#0f172a;color:#e2e8f0;padding:18px;border-radius:10px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;max-height:65vh;overflow-y:auto;"></pre>
+      <pre id="docModalContent" style="background:#0f172a;color:#e2e8f0;padding:18px;border-radius:10px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;max-height:68vh;overflow-y:auto;"></pre>
     </div>
   </div>
 
