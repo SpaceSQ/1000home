@@ -78,6 +78,9 @@
         <button class="nav-btn" data-view="retrofit" onclick="appNav('retrofit')">
           现有建筑节能降碳估算 <span class="nav-badge emerald">28%实例</span>
         </button>
+        <button class="nav-btn" data-view="futurelab" onclick="appNav('futurelab')">
+          🤖⚡ 未来R2B&amp;光储舱 <span class="nav-badge gold">前沿卡位</span>
+        </button>
         <button class="nav-btn" data-view="pricing" onclick="appNav('pricing')">
           会员订阅 <span class="nav-badge gold">$5,000/年</span>
         </button>
@@ -108,6 +111,7 @@
               <button class="btn btn-gold btn-lg" onclick="appNav('quotes')">📋 审阅 12 份详细产品报价清单 (220项明细)</button>
               <button class="btn btn-emerald btn-lg" onclick="appNav('connector')">🔌 大模型 / MCP 智能体专用接口</button>
               <button class="btn btn-lg" style="background:linear-gradient(135deg,#0d9488,#047857);color:#fff;box-shadow:0 2px 10px rgba(13,148,136,0.35);" onclick="appNav('retrofit')">🌿 现有建筑节能降碳空间估算</button>
+              <button class="btn btn-lg" style="background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;box-shadow:0 2px 12px rgba(109,40,217,0.38);" onclick="appNav('futurelab')">🤖⚡ 未来建筑：R2B机器人 &amp; 光储直柔舱</button>
             </div>
             <div class="stats-strip">
               <div class="stat-item"><strong>26 年</strong><span>千家智客行业深耕 (1998–2026)</span></div>
@@ -215,18 +219,41 @@
         </div>
       </div>
 
-      <!-- 首页：现有建筑节能降碳空间估算快捷展示卡（内置北方12层政府办公大楼28%标杆实例） -->
-      <div class="card" style="margin-bottom:24px;border-left:5px solid #059669;background:linear-gradient(95deg,#f0fdf4 0%,#ffffff 62%);">
+      <!-- 首页：现有建筑节能降碳空间估算快捷展示卡（内置北方28%标杆 + 成都高新园区补贴样板） -->
+      <div class="card" style="margin-bottom:24px;border-left:5px solid #059669;background:linear-gradient(95deg,#f0fdf4 0%,#eff6ff 55%,#ffffff 100%);">
         <div class="card-header" style="margin-bottom:4px;">
           <div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
-              <span class="tag tag-green">🌿 既有存量建筑 AI 诊断新模块</span>
-              <span class="tag tag-gold">★ 标杆示范：北方区域 12 层政府办公大楼 · 综合节能率 28.0% · 年省能源费 ¥66.64 万元</span>
+              <span class="tag tag-green">🌿 既有存量建筑 AI 诊断模块</span>
+              <span class="tag tag-gold">★ 标杆一：北方12层政府办公大楼 · 综合节能率 28.0% · 年省 ¥66.64万</span>
+              <span class="tag tag-blue">🐼 标杆二：成都高新区3.6万㎡科创园公建 · 市区补贴 ¥102万 · 1.99年极速回本</span>
             </div>
-            <h3 class="card-title">现有建筑节能降碳空间估算与实施顾问中心</h3>
-            <p class="section-subtitle">录入建筑地点、面积、楼层、功能、始建年度、现有智能化系统及当前能耗费用，组合勾选 ≥2 项改造措施，自动核算节电/节热/降碳下降空间、费用节省金额比例及直接招采 / 合同能源管理（EMC）全套实施建议</p>
+            <h3 class="card-title">现有建筑节能降碳空间估算与蓉城政策补贴精算中心</h3>
+            <p class="section-subtitle">录入建筑地点、面积、楼层、功能、始建年度与当前能耗账单，勾选 ≥2 项措施，自动核算节能降碳空间、成都市住建/经信/高新区财政补贴冲抵净投资及 EPC / 合同能源管理（EMC）实施方案</p>
           </div>
-          <button class="btn btn-emerald" onclick="appNav('retrofit')">进入节能降碳估算器 →</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openRetrofitWithPreset('chengdu_park_hub')">🐼 查看蓉城专属补贴样板</button>
+            <button class="btn btn-emerald btn-sm" onclick="openRetrofitWithPreset('north_gov_12f')">🏛️ 北方28%政府楼实例 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 首页：未来十年下一代智慧建筑双引擎专项设计舱展示卡 -->
+      <div class="card" style="margin-bottom:24px;border-left:5px solid #6d28d9;background:linear-gradient(95deg,#0f172a 0%,#1e3a8a 52%,#064e3b 100%);color:#fff;">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div style="max-width:780px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="tag tag-gold">🚀 未来十年（2027–2036）核心代差壁垒</span>
+              <span class="tag tag-blue">🤖 R2B 具身机器人友好建筑 (Open-RMF 梯控/水电网补给坞)</span>
+              <span class="tag tag-green">⚡ PEDF 光储直柔 + V2G 车网互动虚拟电厂</span>
+            </div>
+            <h3 class="card-title" style="color:#fff;">下一代智慧建筑实验室：硅基机器人共生规划 &amp; 光储直柔微电网双设计舱</h3>
+            <p class="section-subtitle" style="color:#cbd5e1;">内置动态赛博工程拓扑图与实时推演算子：一键核定整楼具身机器人编制、水电网一体补给坞预留、BIPV+液冷储能+DC48V直流直驱与车库 V2G 双向桩峰谷套利账本</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" onclick="openFutureLabMode('r2b')">🤖 进入 R2B 机器人建筑舱 →</button>
+            <button class="btn btn-emerald btn-sm" onclick="openFutureLabMode('pedf')">⚡ 进入 PEDF+V2G 光储舱 →</button>
+          </div>
         </div>
       </div>
 
@@ -510,6 +537,11 @@
     <!-- ==================== 新增频道 8：现有建筑节能降碳空间估算与实施顾问 ==================== -->
     <section id="view-retrofit" class="view-section">
       <div id="retrofitModuleRoot"></div>
+    </section>
+
+    <!-- ==================== 新增频道 9：未来十年 R2B 机器人友好建筑 & 光储直柔微电网双设计舱 ==================== -->
+    <section id="view-futurelab" class="view-section">
+      <div id="futureLabRoot"></div>
     </section>
 
     <!-- ==================== 频道 8：会员订阅与年费购买中心 ($5,000/年) ==================== -->

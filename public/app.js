@@ -10,9 +10,10 @@
   const QUOTES = window.QIANJIA_QUOTES;
   const BP = window.QIANJIA_BLUEPRINTS;
   const RETROFIT = window.QIANJIA_RETROFIT;
+  const FUTURELAB = window.QIANJIA_FUTURELAB;
   const I18N = window.QIANJIA_I18N;
   const CONNECTOR = window.QIANJIA_CONNECTOR;
-  const STORAGE_KEY = "qj_1000home_demo_v5";
+  const STORAGE_KEY = "qj_1000home_demo_v6";
 
   function t(str, langOverride) {
     const useLang = langOverride || (state && state.lang) || "zh-CN";
@@ -2455,8 +2456,8 @@ ${t("四、 阳光招采与反恶性竞争特别条款", lang)}
       <div class="grid-4" style="margin-bottom:20px;">
         <div class="kpi-card">
           <div class="kpi-label">标准智能体工具数量</div>
-          <div class="kpi-val" style="color:#1d4ed8;">7 大核心工具</div>
-          <div class="kpi-sub">覆盖算价 / 查BOM / 选品牌 / 节能降碳估算 / 投响应书</div>
+          <div class="kpi-val" style="color:#1d4ed8;">8 大核心工具</div>
+          <div class="kpi-sub">覆盖算价 / BOM / 节能降碳 / R2B机器人 / 光储V2G</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">结构化静态高速数据源</div>
@@ -2514,7 +2515,7 @@ ${t("四、 阳光招采与反恶性竞争特别条款", lang)}
       <div class="card" style="margin-bottom:20px;">
         <div class="card-header">
           <div>
-            <h3 class="card-title">🛠️ 千家智建开放给外部大模型与智能体的 7 大核心 MCP 工具矩阵</h3>
+            <h3 class="card-title">🛠️ 千家智建开放给外部大模型与智能体的 8 大核心 MCP 工具矩阵</h3>
             <p class="section-subtitle">点击任意工具右侧【载入演练】即可在下方沙箱发起真实毫秒级调用</p>
           </div>
           <span class="tag tag-green">全部工具已就绪 · 实时在线</span>
@@ -2911,19 +2912,23 @@ ${t("四、 阳光招采与反恶性竞争特别条款", lang)}
     }
   }
 
+  const sharedHooks = {
+    getState: function () {
+      return state;
+    },
+    saveState: saveState,
+    applyI18n: applyI18n,
+    toast: toast,
+    t: t,
+    getLang: function () {
+      return state.lang || "zh-CN";
+    }
+  };
   if (RETROFIT && typeof RETROFIT.mountModule === "function") {
-    RETROFIT.mountModule({
-      getState: function () {
-        return state;
-      },
-      saveState: saveState,
-      applyI18n: applyI18n,
-      toast: toast,
-      t: t,
-      getLang: function () {
-        return state.lang || "zh-CN";
-      }
-    });
+    RETROFIT.mountModule(sharedHooks);
+  }
+  if (FUTURELAB && typeof FUTURELAB.mountModule === "function") {
+    FUTURELAB.mountModule(sharedHooks);
   }
 
   function renderAll() {
@@ -2937,6 +2942,9 @@ ${t("四、 阳光招采与反恶性竞争特别条款", lang)}
     renderConnectorView();
     if (RETROFIT && typeof RETROFIT.renderView === "function") {
       RETROFIT.renderView();
+    }
+    if (FUTURELAB && typeof FUTURELAB.renderView === "function") {
+      FUTURELAB.renderView();
     }
     renderUserDashboard();
     renderAdminDashboard();

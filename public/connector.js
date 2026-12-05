@@ -123,14 +123,15 @@ window.QIANJIA_CONNECTOR = (function () {
       inputSchema: {
         type: "object",
         properties: {
-          preset: { type: "string", enum: ["north_gov_12f", "south_office_26f", "west_hospital_16f"], description: "预设实例标识(默认北方12层政府办公楼28%实例)" },
+          preset: { type: "string", enum: ["north_gov_12f", "chengdu_park_hub", "south_office_26f", "west_hospital_16f"], description: "预设实例标识(含北方12层政府楼28%实例与成都高新区公建园区补贴样板)" },
           area_sqm: { type: "number", description: "建筑面积(㎡)" },
           floors: { type: "number", description: "建筑层数" },
           built_year: { type: "number", description: "始建投运年度" },
           annual_elec_wan_kwh: { type: "number", description: "当前年用电量(万kWh)" },
-          annual_heat_gj: { type: "number", description: "当前冬季供暖热耗(GJ)" },
+          annual_heat_gj: { type: "number", description: "当前冬季供暖/燃气热耗(GJ)" },
           annual_cost_wan: { type: "number", description: "当前年度能源总费用(万元)" },
-          measures: { type: "array", items: { type: "string" }, description: "勾选改造措施代码数组(至少2项，如 M1,M2,M3,M4)" },
+          enable_chengdu_policy: { type: "boolean", description: "是否套用成都市住建/经信/高新区改造补贴精算" },
+          measures: { type: "array", items: { type: "string" }, description: "勾选改造措施代码数组(至少2项，如 M1,M2,M3,M4,M5)" },
           lang: { type: "string", description: "返回语言代码 (支持10语种)" }
         }
       },
@@ -143,6 +144,29 @@ window.QIANJIA_CONNECTOR = (function () {
         annual_heat_gj: 7200,
         annual_cost_wan: 238,
         measures: ["M1", "M2", "M3", "M4"],
+        lang: "zh-CN"
+      }
+    },
+    {
+      name: "design_nextgen_r2b_pedf_architecture",
+      title: "未来十年 R2B 具身机器人建筑与 PEDF+V2G 微电网规划",
+      description: "面向未来十年智慧建筑前置标准：支持 mode=r2b（核算整楼硅基机器人编制、Open-RMF梯控网关、UWB门闸、水电网补给坞及免返工收益）或 mode=pedf（核算屋顶/BIPV光伏、液冷储能、DC750V/48V直流母线、车库V2G双向桩与虚拟电厂VPP收益及BOM）。",
+      inputSchema: {
+        type: "object",
+        properties: {
+          mode: { type: "string", enum: ["r2b", "pedf"], description: "规划模式：r2b(具身机器人友好建筑) 或 pedf(光储直柔+V2G微电网)" },
+          preset: { type: "string", description: "预设标识(如 chengdu_ai_hq 或 chengdu_pedf_park)" },
+          area_sqm: { type: "number", description: "建筑总面积(㎡)" },
+          floors: { type: "number", description: "建筑层数(R2B模式)" },
+          bess_kwh: { type: "number", description: "液冷储能容量kWh(PEDF模式)" },
+          lang: { type: "string", description: "返回语言代码 (支持10语种)" }
+        }
+      },
+      sampleArgs: {
+        mode: "r2b",
+        preset: "chengdu_ai_hq",
+        area_sqm: 68000,
+        floors: 22,
         lang: "zh-CN"
       }
     }
@@ -344,9 +368,28 @@ window.QIANJIA_CONNECTOR = (function () {
         annualElecWanKwh: args.annual_elec_wan_kwh !== undefined ? args.annual_elec_wan_kwh : basePreset.annualElecWanKwh,
         annualHeatGj: args.annual_heat_gj !== undefined ? args.annual_heat_gj : basePreset.annualHeatGj,
         annualCostWan: args.annual_cost_wan !== undefined ? args.annual_cost_wan : basePreset.annualCostWan,
+        enableChengduPolicy: args.enable_chengdu_policy !== undefined ? Boolean(args.enable_chengdu_policy) : Boolean(basePreset.enableChengduPolicy),
         selectedMeasures: Array.isArray(args.measures) && args.measures.length >= 2 ? args.measures : basePreset.selectedMeasures
       });
       payload = RET.calculateRetrofit(calcInput);
+    } else if (toolName === "design_nextgen_r2b_pedf_architecture") {
+      const FL = window.QIANJIA_FUTURELAB;
+      const mode = args.mode === "pedf" ? "pedf" : "r2b";
+      if (mode === "r2b") {
+        const base = (FL && FL.R2B_PRESETS[args.preset || "chengdu_ai_hq"]) || FL.R2B_PRESETS.chengdu_ai_hq;
+        const inp = Object.assign({}, base, {
+          areaSqm: args.area_sqm || base.areaSqm,
+          floors: args.floors || base.floors
+        });
+        payload = FL.calculateR2B(inp);
+      } else {
+        const base = (FL && FL.PEDF_PRESETS[args.preset || "chengdu_pedf_park"]) || FL.PEDF_PRESETS.chengdu_pedf_park;
+        const inp = Object.assign({}, base, {
+          areaSqm: args.area_sqm || base.areaSqm,
+          bessKwh: args.bess_kwh || base.bessKwh
+        });
+        payload = FL.calculatePEDF(inp);
+      }
     } else {
       return {
         ok: false,

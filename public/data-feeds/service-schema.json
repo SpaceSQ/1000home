@@ -70,8 +70,359 @@
       ]
     }
   ],
-  "tools": [],
-  "version": "5.0.0",
+  "tools": [
+    {
+      "name": "generate_smart_building_scheme",
+      "title": "生成智慧建筑方案与分项估价",
+      "description": "根据建筑业态(写字楼/三甲医院/AI科创园)、城市(广州/成都)、建筑面积(㎡)与档次(经济/推荐/旗舰)，实时生成符合GB 55024-2022强条的六大子系统配置方案、设备采购合价、集成安装费参考区间及本地TOP3推荐集成商。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "industry": {
+            "type": "string",
+            "enum": [
+              "commercial",
+              "hospital",
+              "park"
+            ],
+            "description": "行业模板标识"
+          },
+          "city": {
+            "type": "string",
+            "enum": [
+              "广州",
+              "成都"
+            ],
+            "description": "项目所在城市"
+          },
+          "area_sqm": {
+            "type": "number",
+            "description": "总建筑面积(平方米)"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "economic",
+              "standard",
+              "flagship"
+            ],
+            "description": "配置优化档次"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (默认 zh-CN，支持10语种)"
+          }
+        },
+        "required": [
+          "industry"
+        ]
+      },
+      "sampleArgs": {
+        "industry": "commercial",
+        "city": "广州",
+        "area_sqm": 128000,
+        "tier": "standard",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "list_12_detailed_quotations",
+      "title": "读取12份工程级详细报价单总索引",
+      "description": "返回千家智建全站12份详细报价单（3×3行业三档方案报价单 + 3份供应商/集成商《响应书》报价单）的编号、细目数、品牌主材合价、国产配件合价、进口精密配件合价与一体化总估价。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "scheme",
+              "response"
+            ],
+            "description": "筛选报价单分组"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        }
+      },
+      "sampleArgs": {
+        "group": "ALL",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "query_bom_items",
+      "title": "检索220项产品子品牌线与国产/进口配件明细",
+      "description": "在12份报价清单库中按报价单号、子系统(BA/PDS/SEC/ACS/EMS/LGT/SPC)、产地归属标签(brand指定品牌/domestic国产配件/imported进口配件)或关键词检索详细规格型号、单价与国标/国际标准备注。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "报价单号，如 Q-COM-STD、Q-HOS-STD、Q-PRK-FLG、Q-RSP-103"
+          },
+          "subsystem": {
+            "type": "string",
+            "description": "子系统代码，如 ALL、BA、PDS、SEC、ACS、EMS、LGT、SPC"
+          },
+          "origin_tag": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "brand",
+              "domestic",
+              "imported"
+            ],
+            "description": "主材品牌或国产/进口配件过滤"
+          },
+          "keyword": {
+            "type": "string",
+            "description": "型号、子产品线或标准号搜索词"
+          },
+          "limit": {
+            "type": "number",
+            "description": "返回最大条数 (默认 10)"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        }
+      },
+      "sampleArgs": {
+        "quote_id": "Q-COM-STD",
+        "subsystem": "ALL",
+        "origin_tag": "ALL",
+        "keyword": "",
+        "limit": 6,
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "get_verified_supplier_brands",
+      "title": "查询九大关联供应商品牌与阳光基准价",
+      "description": "获取霍尼韦尔、海尔智能楼宇、康普、欢联、海康威视、深圳达实、施耐德电气、河东HDL、视声GVS九大核心品牌的主力产品线、开放协议(BACnet/KNX/DALI-2/Brick)及防低价恶竞市场基准价。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subsystem": {
+            "type": "string",
+            "description": "子系统过滤：ALL / BA / PDS / SEC / ACS / EMS / LGT / SPC"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        }
+      },
+      "sampleArgs": {
+        "subsystem": "ALL",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "match_local_integrators",
+      "title": "匹配城市TOP3系统集成服务商(532模型)",
+      "description": "基于千家智客21万家集成商底库与532专业评估模型，按城市推荐TOP3本地一体化集成服务商（如广州推荐：佳都科技、高新兴、广东宏景）及核定施工联调费率范围。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "enum": [
+              "广州",
+              "成都"
+            ],
+            "description": "目标城市"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "sampleArgs": {
+        "city": "广州",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "submit_rfx_or_vendor_response",
+      "title": "智能体在线发起需求对接或投递响应书",
+      "description": "支持业主采购智能体一键发布【项目需求对接】单，或支持品牌原厂/集成商投标智能体在线递交正式《项目响应书》，实时同步至平台交易大厅。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "launch_rfx",
+              "submit_response"
+            ],
+            "description": "操作类型"
+          },
+          "project_name": {
+            "type": "string",
+            "description": "对接项目名称"
+          },
+          "company_name": {
+            "type": "string",
+            "description": "业主单位或响应厂商/集成商名称"
+          },
+          "city": {
+            "type": "string",
+            "description": "项目城市"
+          },
+          "quoted_amount": {
+            "type": "string",
+            "description": "预算基准或正式响应报价说明"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        },
+        "required": [
+          "action_type",
+          "company_name"
+        ]
+      },
+      "sampleArgs": {
+        "action_type": "submit_response",
+        "project_name": "广州琶洲·粤港澳数智金融中心综合体",
+        "company_name": "佳都科技集团股份有限公司 (AI投标智能体)",
+        "city": "广州",
+        "quoted_amount": "¥236.00 万元（含税及3年驻场联调质保）",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "estimate_existing_building_retrofit",
+      "title": "现有建筑节能降碳空间与EMC效益估算",
+      "description": "输入既有建筑气候区、面积(㎡)、楼层、建筑功能、始建年度、既有智能系统现状、年用电量(万kWh)、采暖热耗(GJ)与年能源费用(万元)，以及至少2项节能改造措施(M1-M6)，自动核算节能率、降碳量、年省费用及直接采购/合同能源管理(EMC)实施建议。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string",
+            "enum": [
+              "north_gov_12f",
+              "chengdu_park_hub",
+              "south_office_26f",
+              "west_hospital_16f"
+            ],
+            "description": "预设实例标识(含北方12层政府楼28%实例与成都高新区公建园区补贴样板)"
+          },
+          "area_sqm": {
+            "type": "number",
+            "description": "建筑面积(㎡)"
+          },
+          "floors": {
+            "type": "number",
+            "description": "建筑层数"
+          },
+          "built_year": {
+            "type": "number",
+            "description": "始建投运年度"
+          },
+          "annual_elec_wan_kwh": {
+            "type": "number",
+            "description": "当前年用电量(万kWh)"
+          },
+          "annual_heat_gj": {
+            "type": "number",
+            "description": "当前冬季供暖/燃气热耗(GJ)"
+          },
+          "annual_cost_wan": {
+            "type": "number",
+            "description": "当前年度能源总费用(万元)"
+          },
+          "enable_chengdu_policy": {
+            "type": "boolean",
+            "description": "是否套用成都市住建/经信/高新区改造补贴精算"
+          },
+          "measures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "勾选改造措施代码数组(至少2项，如 M1,M2,M3,M4,M5)"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        }
+      },
+      "sampleArgs": {
+        "preset": "north_gov_12f",
+        "area_sqm": 28000,
+        "floors": 12,
+        "built_year": 2011,
+        "annual_elec_wan_kwh": 245,
+        "annual_heat_gj": 7200,
+        "annual_cost_wan": 238,
+        "measures": [
+          "M1",
+          "M2",
+          "M3",
+          "M4"
+        ],
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "name": "design_nextgen_r2b_pedf_architecture",
+      "title": "未来十年 R2B 具身机器人建筑与 PEDF+V2G 微电网规划",
+      "description": "面向未来十年智慧建筑前置标准：支持 mode=r2b（核算整楼硅基机器人编制、Open-RMF梯控网关、UWB门闸、水电网补给坞及免返工收益）或 mode=pedf（核算屋顶/BIPV光伏、液冷储能、DC750V/48V直流母线、车库V2G双向桩与虚拟电厂VPP收益及BOM）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "r2b",
+              "pedf"
+            ],
+            "description": "规划模式：r2b(具身机器人友好建筑) 或 pedf(光储直柔+V2G微电网)"
+          },
+          "preset": {
+            "type": "string",
+            "description": "预设标识(如 chengdu_ai_hq 或 chengdu_pedf_park)"
+          },
+          "area_sqm": {
+            "type": "number",
+            "description": "建筑总面积(㎡)"
+          },
+          "floors": {
+            "type": "number",
+            "description": "建筑层数(R2B模式)"
+          },
+          "bess_kwh": {
+            "type": "number",
+            "description": "液冷储能容量kWh(PEDF模式)"
+          },
+          "lang": {
+            "type": "string",
+            "description": "返回语言代码 (支持10语种)"
+          }
+        }
+      },
+      "sampleArgs": {
+        "mode": "r2b",
+        "preset": "chengdu_ai_hq",
+        "area_sqm": 68000,
+        "floors": 22,
+        "lang": "zh-CN"
+      }
+    }
+  ],
+  "version": "6.0.0",
   "existingBuildingRetrofitBenchmark": {
     "caseName": "华北某市级政务中心12层政府综合办公大楼",
     "areaSqm": 28000,
