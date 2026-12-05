@@ -1,0 +1,73 @@
+{
+  "platform": "千家智建 1000home.com",
+  "protocol": "Qianjia Smart Building Real-Time Connector v1.4",
+  "baseUrl": "https://1000home.com",
+  "supportedLanguages": [
+    "zh-CN",
+    "zh-TW",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru",
+    "ar"
+  ],
+  "feeds": {
+    "schema": "/data-feeds/service-schema.json",
+    "quotes12Bom": "/data-feeds/quotes-12-bom.json",
+    "brandsIntegrators": "/data-feeds/brands-integrators.json"
+  },
+  "endpoints": [
+    {
+      "id": "get_scheme_estimate",
+      "params": [
+        "industry",
+        "city",
+        "areaSqm",
+        "tier",
+        "lang"
+      ]
+    },
+    {
+      "id": "list_12_quote_sheets",
+      "params": [
+        "quoteGroup",
+        "lang"
+      ]
+    },
+    {
+      "id": "query_quote_bom_items",
+      "params": [
+        "quoteId",
+        "subsystemCode",
+        "originTag",
+        "lang"
+      ]
+    },
+    {
+      "id": "query_supplier_brands",
+      "params": [
+        "subsystemCode",
+        "lang"
+      ]
+    },
+    {
+      "id": "match_city_integrators",
+      "params": [
+        "city",
+        "lang"
+      ]
+    },
+    {
+      "id": "submit_online_response",
+      "params": [
+        "rfxId",
+        "responderType",
+        "companyName",
+        "quotedAmount"
+      ]
+    }
+  ]
+}

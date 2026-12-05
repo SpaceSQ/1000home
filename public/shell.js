@@ -1,6 +1,8 @@
 // ============================================================================
-// 千家智建 1000home.com — 全站频道骨架与交互弹窗挂载层 (UI Shell Layer)
-// 含新增频道：【详细报价清单库 (12份)】（3×3行业多档报价 + 3份原厂/本地集成响应报价）
+// 千家智建 1000home.com — 全站频道骨架与交互弹窗挂载层 (UI Shell Layer v4.0)
+// 升级包含：1) 参照 taocross.world 的 10 国语言全量实时切换顶栏
+//           2) 首页 1 分钟卡通形象代言（智建小Q）中英双语注释+中文讲解产品宣传片剧场
+//           3) 专门面向大模型与智能体的【智能体/MCP接口】实时连接与演练频道
 // ============================================================================
 (function () {
   var root = document.getElementById("qjAppRoot");
@@ -24,11 +26,33 @@
     </div>
   </div>
 
+  <!-- 参照 taocross.world：10 国语言全量即时切换栏（界面 + 正文 + 12份报价大表 + 导出附件全量生效） -->
+  <div class="lang-switcher-bar">
+    <div class="lang-switcher-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="color:#38bdf8;font-weight:700;">🌐 十语种全量语言中心：</span>
+        <span style="opacity:0.82;">覆盖界面标题、正文、平面图纸、12份产品报价表及CSV/合同导出附件</span>
+      </div>
+      <div class="lang-pills-wrap no-i18n" id="globalLangBar">
+        <button class="lang-pill active" data-lang="zh-CN" onclick="switchLanguage('zh-CN')">🇨🇳 简体中文</button>
+        <button class="lang-pill" data-lang="zh-TW" onclick="switchLanguage('zh-TW')">🇭🇰 繁體中文</button>
+        <button class="lang-pill" data-lang="en" onclick="switchLanguage('en')">🇺🇸 English</button>
+        <button class="lang-pill" data-lang="ja" onclick="switchLanguage('ja')">🇯🇵 日本語</button>
+        <button class="lang-pill" data-lang="ko" onclick="switchLanguage('ko')">🇰🇷 한국어</button>
+        <button class="lang-pill" data-lang="fr" onclick="switchLanguage('fr')">🇫🇷 Français</button>
+        <button class="lang-pill" data-lang="de" onclick="switchLanguage('de')">🇩🇪 Deutsch</button>
+        <button class="lang-pill" data-lang="es" onclick="switchLanguage('es')">🇪🇸 Español</button>
+        <button class="lang-pill" data-lang="ru" onclick="switchLanguage('ru')">🇷🇺 Русский</button>
+        <button class="lang-pill" data-lang="ar" onclick="switchLanguage('ar')">🇸🇦 العربية</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 主站导航栏 -->
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-logo" onclick="appNav('home')">
-        <div class="logo-mark">千</div>
+        <div class="logo-mark no-i18n">千</div>
         <div class="brand-text">
           <h1>千家智建 1000home.com</h1>
           <span>千家智客26年积淀 · 智慧建筑垂直大模型与空间智能体</span>
@@ -48,6 +72,9 @@
           项目需求对接 <span class="nav-badge emerald" id="navRfxBadge">1单/3响应</span>
         </button>
         <button class="nav-btn" data-view="agent" onclick="appNav('agent')">AI智能体&amp;专家</button>
+        <button class="nav-btn" data-view="connector" onclick="appNav('connector')">
+          智能体/MCP接口 <span class="nav-badge emerald">实时连接</span>
+        </button>
         <button class="nav-btn" data-view="pricing" onclick="appNav('pricing')">
           会员订阅 <span class="nav-badge gold">$5,000/年</span>
         </button>
@@ -71,17 +98,17 @@
               面向全球商业与公共建筑的<br /><em>智慧建筑垂直大模型</em>与空间智能体平台
             </h2>
             <p class="hero-desc">
-              在线输入建筑需求，秒级获取符合国标强条与国际 LEED/WELL 标准的<strong>免费智慧建筑设计方案、建筑外观与智能化点位平面图、12份全量产品与配件级详细报价清单</strong>，精准匹配优选供应厂商品牌与本地 TOP3 系统集成服务商，并持续护航建成后 ESG 节能降碳运营。
+              在线输入建筑需求，秒级获取符合国标强条与国际 LEED/WELL 标准的<strong>免费智慧建筑设计方案、建筑外观与智能化点位平面图、12份全量产品与配件级详细报价清单</strong>，精准匹配优选供应厂商品牌与本地 TOP3 系统集成服务商，支持 10 国语言全量切换与外部大模型 MCP 实时调用。
             </p>
             <div class="hero-cta-row">
               <button class="btn btn-primary btn-lg" onclick="appNav('studio')">⚡ 在线提交项目需求 · 免费获取设计方案</button>
               <button class="btn btn-gold btn-lg" onclick="appNav('quotes')">📋 审阅 12 份详细产品报价清单 (220项明细)</button>
-              <button class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="appNav('matchmaking')">🤝 进入【项目需求对接】响应大厅</button>
+              <button class="btn btn-emerald btn-lg" onclick="appNav('connector')">🔌 大模型 / MCP 智能体专用接口</button>
             </div>
             <div class="stats-strip">
               <div class="stat-item"><strong>26 年</strong><span>千家智客行业深耕 (1998–2026)</span></div>
               <div class="stat-item"><strong>38.6 万+</strong><span>方快3/报价优选历史方案报价库</span></div>
-              <div class="stat-item"><strong>10,000+</strong><span>千家品牌实验室持续监测企业</span></div>
+              <div class="stat-item"><strong>10 语种</strong><span>全站界面/报价表/导出附件全量互通</span></div>
               <div class="stat-item"><strong>210,000 家</strong><span>全国系统集成商 532 评估底库</span></div>
             </div>
           </div>
@@ -110,7 +137,81 @@
         </div>
       </div>
 
-      <!-- 新增：首页 12 份详细产品清单快捷导航矩阵 -->
+      <!-- 新增：1分钟卡通代言人“智建小Q”中英双语注释+中文讲解产品宣传片剧场 -->
+      <div class="promo-theater-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="tag tag-gold">🎬 60秒官方科普级产品宣传片</span>
+              <span class="tag tag-blue">卡通顾问“智建小Q”形象代言 · 中文讲解 + 中英双语注释</span>
+            </div>
+            <h3 style="font-size:20px;color:#fff;">1 分钟读懂千家智建：智能建筑业主与投资管理方的 AI 首席供应链顾问</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" onclick="playPromoWithVoice()">🔊 播放视频并同步开启中文语音讲解</button>
+            <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="stopPromoVoice()">⏹ 停止语音</button>
+            <a class="btn btn-emerald btn-sm" href="./promo-1min.mp4" download="千家智建1000home_1分钟中英双语卡通宣传片.mp4">⬇ 下载 MP4 宣传片</a>
+          </div>
+        </div>
+
+        <div class="promo-theater-grid">
+          <div>
+            <video id="qjPromoVideo" src="./promo-1min.mp4" controls preload="metadata" playsinline style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.18);background:#071936;display:block;"></video>
+            <div id="promoVoiceStatus" style="margin-top:8px;font-size:12px;color:#93c5fd;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <span>💡 提示：点击右上角【播放视频并同步开启中文语音讲解】，可体验“智建小Q”中文旁白同步播报！</span>
+              <span class="no-i18n">1280×720 HD · 60.0s · Bilingual CN/EN</span>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:8px;">
+            <div style="font-size:12.5px;color:#cbd5e1;font-weight:600;margin-bottom:2px;">🎯 点击分镜章节直接跳转对应讲解画面（专为建筑业主与投资方定制）：</div>
+            <div class="promo-chapter-item" onclick="seekPromoChapter(0)">
+              <span class="promo-time-badge no-i18n">00:00</span>
+              <div>
+                <strong style="font-size:13px;color:#fff;">第1幕 · 直击业主与投资方三大痛点</strong>
+                <div style="font-size:11.5px;color:#cbd5e1;">设计周期漫长、非标报价黑箱、恶意低价竞标导致后期运维失控</div>
+              </div>
+            </div>
+            <div class="promo-chapter-item" onclick="seekPromoChapter(9)">
+              <span class="promo-time-badge no-i18n">00:09</span>
+              <div>
+                <strong style="font-size:13px;color:#fff;">第2幕 · 千家智客26年数据底座与垂类大模型</strong>
+                <div style="font-size:11.5px;color:#cbd5e1;">融合38.6万套工程报价真值、1万+监测品牌与21万家集成商532底库</div>
+              </div>
+            </div>
+            <div class="promo-chapter-item" onclick="seekPromoChapter(19)">
+              <span class="promo-time-badge no-i18n">00:19</span>
+              <div>
+                <strong style="font-size:13px;color:#fff;">第3幕 · 第一步：免费生成方案、图纸与12份清单</strong>
+                <div style="font-size:11.5px;color:#cbd5e1;">秒出外观与CAD平面图，列明子产品线、国产/进口配件与国标强条</div>
+              </div>
+            </div>
+            <div class="promo-chapter-item" onclick="seekPromoChapter(31)">
+              <span class="promo-time-badge no-i18n">00:31</span>
+              <div>
+                <strong style="font-size:13px;color:#fff;">第4幕 · 第二步：在线需求对接与防恶竞清标</strong>
+                <div style="font-size:11.5px;color:#cbd5e1;">直连霍尼韦尔/康普/海康等原厂与广州佳都/高新兴/宏景，降本15%+</div>
+              </div>
+            </div>
+            <div class="promo-chapter-item" onclick="seekPromoChapter(42)">
+              <span class="promo-time-badge no-i18n">00:42</span>
+              <div>
+                <strong style="font-size:13px;color:#fff;">第5幕 · 第三步：AI+国标专家护航与全周期ESG降碳</strong>
+                <div style="font-size:11.5px;color:#cbd5e1;">支持10语种切换与智能体MCP连接，建成后持续巡检节能降碳24%以上</div>
+              </div>
+            </div>
+            <div class="promo-chapter-item" onclick="seekPromoChapter(52)">
+              <span class="promo-time-badge no-i18n">00:52</span>
+              <div>
+                <strong style="font-size:13px;color:#fff;">第6幕 · 价值总结：上线即享10倍顾问投资回报</strong>
+                <div style="font-size:11.5px;color:#cbd5e1;">$5,000/年订阅即刻启用 · 2027中国成都全球运营总部铁三角共创</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 首页 12 份详细产品清单快捷导航矩阵 -->
       <div class="card" style="margin-bottom:24px;border-left:5px solid #d97706;">
         <div class="card-header">
           <div>
@@ -178,7 +279,7 @@
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-gold btn-sm" onclick="switchDemoRole('admin')">查看成都铁三角总控台</button>
-            <button class="btn btn-outline btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);" onclick="appNav('help')">了解开放架构与合作机制</button>
+            <button class="btn btn-outline btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);" onclick="appNav('connector')">查看智能体/MCP连接中心</button>
           </div>
         </div>
       </div>
@@ -242,14 +343,14 @@
       </div>
     </section>
 
-    <!-- ==================== 新增频道：12 份工程级详细产品报价清单库 ==================== -->
+    <!-- ==================== 频道 3：12 份工程级详细产品报价清单库 ==================== -->
     <section id="view-quotes" class="view-section">
       <div class="card" style="margin-bottom:20px;background:linear-gradient(95deg,#071936 0%,#0f294a 58%,#1e3a8a 100%);color:#fff;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
           <div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <span class="tag tag-gold">共 12 份独立详细报价清单 · 220 条工程细目</span>
-              <span class="tag tag-green">千家方快3 &amp; 报价优选 38.6万+ 工程真值推理</span>
+              <span class="tag tag-green">支持 10 国语言全量展示与对应语种 CSV/签章单导出</span>
             </div>
             <h2 style="font-size:23px;margin-bottom:6px;">📊 千家智建工程级详细产品清单与阳光报价中心</h2>
             <p style="color:#cbd5e1;font-size:13px;max-width:980px;line-height:1.65;">
@@ -266,14 +367,11 @@
         </div>
       </div>
 
-      <!-- 12 份报价切换矩阵 (9 + 3) -->
       <div id="quotesMatrixContainer" style="margin-bottom:20px;"></div>
-
-      <!-- 当前选中报价单的全量明细表渲染区 -->
       <div id="activeQuoteDetailContainer"></div>
     </section>
 
-    <!-- ==================== 频道 3：品牌产品库与集成服务商供应库 ==================== -->
+    <!-- ==================== 频道 4：品牌产品库与集成服务商供应库 ==================== -->
     <section id="view-ecosystem" class="view-section">
       <div class="card" style="margin-bottom:24px;">
         <div class="card-header">
@@ -310,7 +408,7 @@
       </div>
     </section>
 
-    <!-- ==================== 频道 4：【项目需求对接】在线招采与响应书大厅 ==================== -->
+    <!-- ==================== 频道 5：【项目需求对接】在线招采与响应书大厅 ==================== -->
     <section id="view-matchmaking" class="view-section">
       <div class="card" style="margin-bottom:20px;background:linear-gradient(90deg,#0a192f,#1e3a8a);color:#fff;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
@@ -327,7 +425,7 @@
       <div id="matchmakingListContainer"></div>
     </section>
 
-    <!-- ==================== 频道 5：AI 空间智能体 & 方案设计专家支持 ==================== -->
+    <!-- ==================== 频道 6：AI 空间智能体 & 方案设计专家支持 ==================== -->
     <section id="view-agent" class="view-section">
       <div class="chat-shell">
         <div class="chat-main">
@@ -385,7 +483,12 @@
       </div>
     </section>
 
-    <!-- ==================== 频道 6：会员订阅与年费购买中心 ($5,000/年) ==================== -->
+    <!-- ==================== 新增频道 7：大模型与智能体 / MCP 专用调用接口与接入引导 ==================== -->
+    <section id="view-connector" class="view-section">
+      <div id="connectorHubRoot"></div>
+    </section>
+
+    <!-- ==================== 频道 8：会员订阅与年费购买中心 ($5,000/年) ==================== -->
     <section id="view-pricing" class="view-section">
       <div style="text-align:center;max-width:760px;margin:0 auto 28px;">
         <span class="tag tag-gold" style="margin-bottom:8px;">上线即享千家26年供应链顾问特权 · 10倍以上工程顾问ROI</span>
@@ -415,9 +518,9 @@
           <div style="font-size:13px;color:#0f172a;display:grid;gap:8px;margin-bottom:20px;">
             <div>✓ <strong>全年无限次</strong>使用垂类大模型进行方案设计与经济/推荐/旗舰多档次比选</div>
             <div>✓ 自动精准匹配 <strong>3–5家最优供应商品牌子产品线</strong>与 <strong>1–3家本地集成服务商</strong></div>
-            <div>✓ <strong>一键导出全套五类文档及Excel/CSV工程量报价清单</strong></div>
+            <div>✓ <strong>一键导出 10 国语言全套五类招采文档及 Excel/CSV 工程量报价清单</strong></div>
             <div>✓ 在线发起<strong>【项目需求对接】</strong>收取原厂与集成商正式《响应书》与响应明细表</div>
-            <div>✓ <strong>AI 智能体 + 方案设计专家团队</strong>协同深度答疑</div>
+            <div>✓ <strong>AI 智能体 + 方案设计专家团队</strong>协同深度答疑与专属 MCP API 密钥</div>
             <div>✓ 建成后定期<strong>运营维护检测评估与节能降碳/ESG合理化建议</strong></div>
           </div>
           <button class="btn btn-primary btn-lg" style="width:100%;" onclick="openPayModal('pro_usd')">💎 立即购买下单 ($5,000/年)</button>
@@ -438,7 +541,7 @@
       </div>
     </section>
 
-    <!-- ==================== 频道 7：用户管理后台 ==================== -->
+    <!-- ==================== 频道 9：用户管理后台 ==================== -->
     <section id="view-user-admin" class="view-section">
       <div class="dash-layout">
         <div class="dash-menu" id="userDashMenu">
@@ -456,7 +559,7 @@
       </div>
     </section>
 
-    <!-- ==================== 频道 8：管理员总控后台 ==================== -->
+    <!-- ==================== 频道 10：管理员总控后台 ==================== -->
     <section id="view-sys-admin" class="view-section">
       <div class="dash-layout">
         <div class="dash-menu" id="adminDashMenu">
@@ -473,7 +576,7 @@
       </div>
     </section>
 
-    <!-- ==================== 频道 9：帮助系统 ==================== -->
+    <!-- ==================== 频道 11：帮助系统 ==================== -->
     <section id="view-help" class="view-section">
       <div class="grid-2" style="margin-bottom:20px;">
         <div class="card">
@@ -481,8 +584,8 @@
           <div style="font-size:13.5px;color:#334155;display:grid;gap:10px;">
             <div><strong>第一步（免费获取方案与平面图）：</strong>在【AI方案与图纸工坊】选择所属建筑行业（商业写字楼/三甲医院/AI科创园）及经济/推荐/旗舰档次，垂类大模型自动输出六大智能化子系统方案、建筑外观图及带智能化设计点位的平面图。</div>
             <div><strong>第二步（查阅 12 份详细产品清单）：</strong>在【详细报价清单库 (12份)】中逐行审阅三大行业 3×3 共 9 份方案清单与 3 份响应清单，清晰核对各主设备【品牌+子品牌/产品线】、配件辅材【国产/进口】标签及国际/国标技术指标备注。</div>
-            <div><strong>第三步（升级会员导出五类合同与CSV）：</strong>开通 $5,000/年顾问会员，一键导出完整的招标书、采购清单、采购询价表、采购合同、集成服务购买合同。</div>
-            <div><strong>第四步（发起项目需求对接 &amp; 持续ESG运维）：</strong>点击【发起项目需求对接】，在线接收品牌厂商与本地集成商递交的《响应书》；项目建成后持续享受季度节能降碳与 ESG 检测评估。</div>
+            <div><strong>第三步（十语种全量切换与合同附件导出）：</strong>通过顶栏十语种按钮可随时切换中/繁/英/日/韩/法/德/西/俄/阿语，不仅网页表格全量转换，导出的 CSV 报价表及五类招采合同附件也会同步输出为所选语言。</div>
+            <div><strong>第四步（发起项目需求对接 &amp; 智能体连接）：</strong>点击【发起项目需求对接】，在线接收品牌厂商与本地集成商递交的《响应书》；外部大模型与企业智能体可通过【智能体/MCP接口】直接毫秒级调用平台算价与选商能力。</div>
           </div>
         </div>
 
@@ -497,13 +600,17 @@
       </div>
 
       <div class="card">
-        <h3 class="card-title" style="margin-bottom:10px;">🔌 面向全球外部 AI 智能体与移动端的全渠道访问架构</h3>
-        <p style="font-size:13px;color:#475569;margin-bottom:12px;">
-          千家智建以 1000home.com 网站与开放智能体协议为核心形式，同步支持移动端 PWA/App 快速访问，使全球主流大模型与工程智能体可直接检索千家智建方案与价格指数：
-        </p>
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🔌 面向全球外部大模型与 AI 智能体的 MCP / 数据源快速接入指引</h3>
+            <p class="section-subtitle">千家智建开放标准 JSON-RPC 2.0 MCP 工具集与静态高速数据源，支持智能体快速发现与毫秒级响应</p>
+          </div>
+          <button class="btn btn-emerald btn-sm" onclick="appNav('connector')">打开智能体/MCP在线演练台 →</button>
+        </div>
         <div class="ai-trace-box" style="margin-bottom:0;">
-          <div>• Web 核心工作台：https://1000home.com</div>
-          <div>• 核心智能体服务能力：智慧建筑方案生成 · 12份细化子产品线BOM估价 · 本地3强集成商匹配 · 在线响应书对接 · 存量ESG碳排诊断</div>
+          <div>• Web 核心工作台：https://1000home.com （支持 ?lang=zh-CN|zh-TW|en|ja|ko|fr|de|es|ru|ar 参数直达）</div>
+          <div>• 智能体服务协议定义：/data-feeds/service-schema.json | 12份BOM全量库：/data-feeds/quotes-12-bom.json | 品牌与集成商库：/data-feeds/brands-integrators.json</div>
+          <div>• 页内与跨窗口实时调用：window.QianjiaMCP.invoke(toolName, args) 及 postMessage({ target: "1000home-mcp", rpc })</div>
           <div>• 全球运营总部：中国·成都高新区（千家智建联合本地设计供应链冯总团队、集成服务鞠总团队共创）</div>
         </div>
       </div>
@@ -518,8 +625,8 @@
         <p style="margin-top:4px;">全球运营总部：中国·成都（联合本地设计供应链冯总团队、集成服务鞠总团队共创） | 品牌与数据研发底座：广州智家科技有限公司</p>
       </div>
       <div style="text-align:right;">
-        <div>全栈云原生架构 · Vercel 全球边缘部署</div>
-        <div style="margin-top:6px;color:#64748b;">© 1998–2027 Qianjia Smartech / 1000home.com All Rights Reserved.</div>
+        <div>10语种全球全量互通 · MCP 智能体开放协议 · Vercel 边缘部署</div>
+        <div style="margin-top:6px;color:#64748b;" class="no-i18n">© 1998–2027 Qianjia Smartech / 1000home.com All Rights Reserved.</div>
       </div>
     </div>
   </footer>
@@ -666,17 +773,17 @@
     </div>
   </div>
 
-  <!-- 弹窗 5：五类工程文档与标准报价单在线预览 -->
+  <!-- 弹窗 5：五类工程文档与标准报价单在线预览（支持所选语言全量输出与下载） -->
   <div id="docModal" class="modal-backdrop">
     <div class="modal-card" style="max-width:860px;">
       <div class="card-header">
         <h3 class="card-title" id="docModalTitle">工程招采文档预览</h3>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-primary btn-sm" id="docModalDownloadBtn">⬇ 下载文件</button>
+          <button class="btn btn-primary btn-sm" id="docModalDownloadBtn">⬇ 下载当前语言附件</button>
           <button class="btn btn-outline btn-sm" onclick="closeDocModal()">✕ 关闭</button>
         </div>
       </div>
-      <pre id="docModalContent" style="background:#0f172a;color:#e2e8f0;padding:18px;border-radius:10px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;max-height:68vh;overflow-y:auto;"></pre>
+      <pre id="docModalContent" class="no-i18n" style="background:#0f172a;color:#e2e8f0;padding:18px;border-radius:10px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;max-height:68vh;overflow-y:auto;"></pre>
     </div>
   </div>
 
