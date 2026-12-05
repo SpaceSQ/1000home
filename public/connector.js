@@ -149,12 +149,12 @@ window.QIANJIA_CONNECTOR = (function () {
     },
     {
       name: "design_nextgen_r2b_pedf_architecture",
-      title: "未来十年 R2B 具身机器人建筑与 PEDF+V2G 微电网规划",
-      description: "面向未来十年智慧建筑前置标准：支持 mode=r2b（核算整楼硅基机器人编制、Open-RMF梯控网关、UWB门闸、水电网补给坞及免返工收益）或 mode=pedf（核算屋顶/BIPV光伏、液冷储能、DC750V/48V直流母线、车库V2G双向桩与虚拟电厂VPP收益及BOM）。",
+      title: "六席总工 AI 智能体设计舱与驾驶舱调用接口",
+      description: "统一调用千家智建六席总工 Agent 驾驶舱：mode 支持 r2b(机器人友好建筑)、pedf(光储直柔V2G)、isac(Wi-Fi 7/SPE通感算零信任底座)、smt(Z3国标强条一票否决审查)、tco(38.6万套底库10年TCO与补贴精算)、redteam(业主投委会红军VE砍削与IRR压力测试)。",
       inputSchema: {
         type: "object",
         properties: {
-          mode: { type: "string", enum: ["r2b", "pedf"], description: "规划模式：r2b(具身机器人友好建筑) 或 pedf(光储直柔+V2G微电网)" },
+          mode: { type: "string", enum: ["r2b", "pedf", "isac", "smt", "tco", "redteam"], description: "六席总工Agent席位模式" },
           preset: { type: "string", description: "预设标识(如 chengdu_ai_hq 或 chengdu_pedf_park)" },
           area_sqm: { type: "number", description: "建筑总面积(㎡)" },
           floors: { type: "number", description: "建筑层数(R2B模式)" },
@@ -374,21 +374,23 @@ window.QIANJIA_CONNECTOR = (function () {
       payload = RET.calculateRetrofit(calcInput);
     } else if (toolName === "design_nextgen_r2b_pedf_architecture") {
       const FL = window.QIANJIA_FUTURELAB;
-      const mode = args.mode === "pedf" ? "pedf" : "r2b";
-      if (mode === "r2b") {
-        const base = (FL && FL.R2B_PRESETS[args.preset || "chengdu_ai_hq"]) || FL.R2B_PRESETS.chengdu_ai_hq;
-        const inp = Object.assign({}, base, {
-          areaSqm: args.area_sqm || base.areaSqm,
-          floors: args.floors || base.floors
-        });
-        payload = FL.calculateR2B(inp);
-      } else {
+      const EX = window.QIANJIA_AGENT_COCKPITS;
+      const mode = args.mode || "r2b";
+      if (mode === "pedf") {
         const base = (FL && FL.PEDF_PRESETS[args.preset || "chengdu_pedf_park"]) || FL.PEDF_PRESETS.chengdu_pedf_park;
-        const inp = Object.assign({}, base, {
-          areaSqm: args.area_sqm || base.areaSqm,
-          bessKwh: args.bess_kwh || base.bessKwh
-        });
-        payload = FL.calculatePEDF(inp);
+        payload = FL.calculatePEDF(Object.assign({}, base, { areaSqm: args.area_sqm || base.areaSqm, bessKwh: args.bess_kwh || base.bessKwh }));
+      } else if (mode === "isac" && EX) {
+        const base = EX.ISAC_PRESETS[args.preset || "chengdu_hq_isac"] || EX.ISAC_PRESETS.chengdu_hq_isac;
+        payload = EX.calculateISAC(Object.assign({}, base, { areaSqm: args.area_sqm || base.areaSqm }));
+      } else if (mode === "smt" && EX) {
+        payload = EX.calculateSMT({ injectedDefects: Array.isArray(args.defects) ? args.defects : [] });
+      } else if (mode === "tco" && EX) {
+        payload = EX.calculateTCO({ cityPolicyKey: args.preset || "chengdu", areaSqm: args.area_sqm || 68000, horizonYears: 10, schemeTier: "standard" });
+      } else if (mode === "redteam" && EX) {
+        payload = EX.calculateRedTeam({ maxPaybackTargetYears: 3.2, enableVeTrim: true });
+      } else {
+        const base = (FL && FL.R2B_PRESETS[args.preset || "chengdu_ai_hq"]) || FL.R2B_PRESETS.chengdu_ai_hq;
+        payload = FL.calculateR2B(Object.assign({}, base, { areaSqm: args.area_sqm || base.areaSqm, floors: args.floors || base.floors }));
       }
     } else {
       return {

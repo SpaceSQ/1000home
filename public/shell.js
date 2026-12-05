@@ -79,7 +79,7 @@
           现有建筑节能降碳估算 <span class="nav-badge emerald">28%实例</span>
         </button>
         <button class="nav-btn" data-view="futurelab" onclick="appNav('futurelab')">
-          🤖⚡ 未来R2B&amp;光储舱 <span class="nav-badge gold">前沿卡位</span>
+          🧠 六席总工AI驾驶舱 <span class="nav-badge gold">6大专舱</span>
         </button>
         <button class="nav-btn" data-view="pricing" onclick="appNav('pricing')">
           会员订阅 <span class="nav-badge gold">$5,000/年</span>
@@ -111,7 +111,7 @@
               <button class="btn btn-gold btn-lg" onclick="appNav('quotes')">📋 审阅 12 份详细产品报价清单 (220项明细)</button>
               <button class="btn btn-emerald btn-lg" onclick="appNav('connector')">🔌 大模型 / MCP 智能体专用接口</button>
               <button class="btn btn-lg" style="background:linear-gradient(135deg,#0d9488,#047857);color:#fff;box-shadow:0 2px 10px rgba(13,148,136,0.35);" onclick="appNav('retrofit')">🌿 现有建筑节能降碳空间估算</button>
-              <button class="btn btn-lg" style="background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;box-shadow:0 2px 12px rgba(109,40,217,0.38);" onclick="appNav('futurelab')">🤖⚡ 未来建筑：R2B机器人 &amp; 光储直柔舱</button>
+              <button class="btn btn-lg" style="background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;box-shadow:0 2px 12px rgba(109,40,217,0.38);" onclick="appNav('futurelab')">🧠 六席总工 AI 设计舱与决策驾驶舱</button>
             </div>
             <div class="stats-strip">
               <div class="stat-item"><strong>26 年</strong><span>千家智客行业深耕 (1998–2026)</span></div>
@@ -238,22 +238,26 @@
         </div>
       </div>
 
-      <!-- 首页：未来十年下一代智慧建筑双引擎专项设计舱展示卡 -->
-      <div class="card" style="margin-bottom:24px;border-left:5px solid #6d28d9;background:linear-gradient(95deg,#0f172a 0%,#1e3a8a 52%,#064e3b 100%);color:#fff;">
-        <div class="card-header" style="margin-bottom:4px;">
-          <div style="max-width:780px;">
+      <!-- 首页：六席总工 AI 智能体设计舱与投委会驾驶舱展示卡 -->
+      <div class="card" style="margin-bottom:24px;border-left:5px solid #6d28d9;background:linear-gradient(95deg,#090d16 0%,#1e3a8a 48%,#31102f 82%,#064e3b 100%);color:#fff;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div style="max-width:820px;">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
-              <span class="tag tag-gold">🚀 未来十年（2027–2036）核心代差壁垒</span>
-              <span class="tag tag-blue">🤖 R2B 具身机器人友好建筑 (Open-RMF 梯控/水电网补给坞)</span>
-              <span class="tag tag-green">⚡ PEDF 光储直柔 + V2G 车网互动虚拟电厂</span>
+              <span class="tag tag-gold">🧠 六席总工并行会审智能体舰队 (Shared Spatial Blackboard)</span>
+              <span class="tag tag-blue">神经符号 Z3 SMT 一票否决</span>
+              <span class="tag tag-green">38.6万套底库 TCO + CFO 红军极限挑刺</span>
             </div>
-            <h3 class="card-title" style="color:#fff;">下一代智慧建筑实验室：硅基机器人共生规划 &amp; 光储直柔微电网双设计舱</h3>
-            <p class="section-subtitle" style="color:#cbd5e1;">内置动态赛博工程拓扑图与实时推演算子：一键核定整楼具身机器人编制、水电网一体补给坞预留、BIPV+液冷储能+DC48V直流直驱与车库 V2G 双向桩峰谷套利账本</p>
+            <h3 class="card-title" style="color:#fff;">千家智建“六席总工 AI 智能体”专项设计舱与投委会决策驾驶舱</h3>
+            <p class="section-subtitle" style="color:#cbd5e1;">每个总工 Agent 均配备独立动态赛博工程总图、交互推演算子与可导出清标账本——点击下方任意席位即可直达对应驾驶舱：</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-gold btn-sm" onclick="openFutureLabMode('r2b')">🤖 进入 R2B 机器人建筑舱 →</button>
-            <button class="btn btn-emerald btn-sm" onclick="openFutureLabMode('pedf')">⚡ 进入 PEDF+V2G 光储舱 →</button>
-          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:8px;">
+          <button class="btn btn-sm" style="background:rgba(30,58,138,0.85);color:#fff;text-align:left;justify-content:flex-start;" onclick="openFutureLabMode('r2b')">① 🤖 机器人动线师：R2B硅基友好建筑舱 →</button>
+          <button class="btn btn-sm" style="background:rgba(6,95,70,0.85);color:#fff;text-align:left;justify-content:flex-start;" onclick="openFutureLabMode('pedf')">② ⚡ 光储能源总工：PEDF+V2G微电网舱 →</button>
+          <button class="btn btn-sm" style="background:rgba(15,23,42,0.9);color:#fff;border:1px solid rgba(56,189,248,0.4);text-align:left;justify-content:flex-start;" onclick="openFutureLabMode('isac')">③ 📡 通感安全架构师：Wi-Fi 7/SPE/零信任舱 →</button>
+          <button class="btn btn-sm" style="background:rgba(127,29,29,0.85);color:#fff;text-align:left;justify-content:flex-start;" onclick="openFutureLabMode('smt')">④ 🛡️ 国标消防总监：Z3 SMT一票否决舱 →</button>
+          <button class="btn btn-sm" style="background:rgba(88,28,135,0.85);color:#fff;text-align:left;justify-content:flex-start;" onclick="openFutureLabMode('tco')">⑤ 💎 阳光造价精算师：10年TCO与补贴舱 →</button>
+          <button class="btn btn-sm" style="background:rgba(131,24,67,0.85);color:#fff;text-align:left;justify-content:flex-start;" onclick="openFutureLabMode('redteam')">⑥ 🎯 投委会红军挑刺官：VE砍泡沫与IRR舱 →</button>
         </div>
       </div>
 

@@ -678,6 +678,15 @@ window.QIANJIA_FUTURELAB = (function () {
     return `<span class="origin-pill-domestic">🇨🇳 国产严选装备</span> <span style="font-size:12px;color:#334155;">${esc(brandLine)}</span>`;
   }
 
+  const SIX_SEATS = [
+    { id: "r2b", title: "① 🤖 机器人动线规划师 Agent", sub: "R2B具身机器人友好建筑 · 梯控Open-RMF · 水电网补给坞", activeBg: "rgba(30,58,138,0.82)" },
+    { id: "pedf", title: "② ⚡ 光储直柔能源总工 Agent", sub: "BIPV光伏 · 液冷储能 · DC750V/48V直驱 · V2G虚拟电厂", activeBg: "rgba(6,95,70,0.82)" },
+    { id: "isac", title: "③ 📡 通感算与安全架构师 Agent", sub: "Wi-Fi 7/毫米波隐私通感 · SPE单对以太网 · 国密零信任隔离", activeBg: "rgba(15,23,42,0.88)" },
+    { id: "smt", title: "④ 🛡️ 国标强条与消防合规总监 Agent", sub: "Z3 SMT符号求解器 · 32部国标强条一票否决 · CEGIS自愈", activeBg: "rgba(127,29,29,0.82)" },
+    { id: "tco", title: "⑤ 💎 阳光造价与补贴精算师 Agent", sub: "38.6万套底库穿透 · 10年TCO冰山对比 · 多城双碳补贴寻优", activeBg: "rgba(88,28,135,0.80)" },
+    { id: "redteam", title: "⑥ 🎯 业主投委会红军挑刺官 Agent", sub: "CFO极限压力测试 · 炫技大屏泡沫砍削 · IRR/NPV过会决议", activeBg: "rgba(131,24,67,0.82)" }
+  ];
+
   function renderView() {
     if (!appHooks) return;
     const root = document.getElementById("futureLabRoot");
@@ -685,59 +694,63 @@ window.QIANJIA_FUTURELAB = (function () {
 
     const st = appHooks.getState();
     ensureFutureState(st);
-    const isR2B = st.futureMode === "r2b";
+    const EXTRA = window.QIANJIA_AGENT_COCKPITS;
+    if (EXTRA) EXTRA.ensureExtraState(st);
+    const mode = st.futureMode || "r2b";
     const r2bRes = calculateR2B(st.r2bForm);
     const pedfRes = calculatePEDF(st.pedfForm);
 
+    let bodyHtml = "";
+    if (mode === "r2b") bodyHtml = renderR2BCockpit(st, r2bRes);
+    else if (mode === "pedf") bodyHtml = renderPEDFCockpit(st, pedfRes);
+    else if (EXTRA) bodyHtml = EXTRA.renderSeatCockpit(mode, st);
+
     root.innerHTML = `
-      <!-- 顶部未来建筑双引擎总控舱横幅 -->
-      <div class="card" style="margin-bottom:20px;background:linear-gradient(95deg,#090d16 0%,#0f2547 48%,#064e3b 100%);color:#fff;border:none;">
+      <!-- 顶部六席总工智能体并行会审总控舱 -->
+      <div class="card" style="margin-bottom:20px;background:linear-gradient(95deg,#070b14 0%,#0f2547 45%,#1e1b4b 78%,#064e3b 100%);color:#fff;border:none;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
           <div style="max-width:850px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <span class="tag tag-gold">2027–2036 未来十年下一代智慧建筑前置标准定义舱</span>
-              <span class="tag tag-blue">🤖 R2B 硅基机器人友好建筑 (Open-RMF)</span>
-              <span class="tag tag-green">⚡ PEDF 光储直柔 + V2G 虚拟电厂 (GB/T 51309)</span>
+              <span class="tag tag-gold">Shared Spatial Blackboard · 六席总工智能体并行会审矩阵</span>
+              <span class="tag tag-blue">神经符号 SMT 零强条违背</span>
+              <span class="tag tag-green">物理世界模型 + 38.6万套造价底库驱动</span>
             </div>
-            <h2 style="font-size:23px;margin-bottom:6px;">🚀 未来十年下一代智慧建筑：R2B 具身机器人规划 &amp; 光储直柔微电网双设计舱</h2>
-            <p style="color:#dbeafe;font-size:13.5px;line-height:1.68;">
-              瞄准未来十年<strong>成百上千台具身机器人进驻大楼</strong>与<strong>建筑变身发储直柔双向虚拟电厂</strong>的两大确定性产业巨变：在工程初步设计阶段一键完成<strong>机器人乘梯过闸、水电网补给坞前置预留</strong>与<strong>DC 750V/48V 光储直柔 + 车网互动（V2G）容量寻优</strong>，直接输出带品牌子产品线与国际/国家标准的工程清单，填补传统设计院空白！
+            <h2 style="font-size:23px;margin-bottom:6px;">🧠 千家智建“六席总工 AI 智能体”专项设计舱与投委会决策驾驶舱</h2>
+            <p style="color:#dbeafe;font-size:13.5px;line-height:1.66;">
+              复刻顶尖甲级建筑设计院总工办与甲方投委会的完整制衡体系：由<strong>机器人动线师、光储微电网总工、通感算安全架构师、国标消防强审总监、阳光造价TCO精算师、业主投委会红军挑刺官</strong>六大专属 Agent 围绕共享空间数字黑板实时推演，一键完成从前沿方案生成、违规配单一票否决到砍削面子工程泡沫的全闭环！
             </p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px;min-width:235px;">
-            <button class="btn btn-gold btn-sm" onclick="previewFutureLabReport()">🖨️ 预览/下载本舱专项设计书 (.TXT)</button>
-            <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.38);" onclick="exportFutureLabCsv()">⬇ 导出本舱工程配置清单 (.CSV)</button>
-            <button class="btn btn-emerald btn-sm" onclick="launchFutureLabRfx()">🤝 发起下一代专项工程需求对接</button>
+          <div style="display:flex;flex-direction:column;gap:7px;min-width:245px;">
+            <button class="btn btn-gold btn-sm" onclick="runSixAgentCouncil()">⚡ 一键执行六席总工 3 轮红蓝联席会审</button>
+            <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.38);" onclick="previewFutureLabReport()">🖨️ 预览/下载当前席位报告书 (.TXT)</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="exportFutureLabCsv()">⬇ 导出 .CSV</button>
+              <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="launchFutureLabRfx()">🤝 发起对接</button>
+            </div>
           </div>
         </div>
 
-        <!-- 双核心舱位大尺寸切换器 -->
-        <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;">
-          <div onclick="switchFutureLabMode('r2b')"
-            style="cursor:pointer;padding:13px 16px;border-radius:10px;border:2px solid ${
-              isR2B ? "#fbbf24" : "rgba(255,255,255,0.22)"
-            };background:${isR2B ? "rgba(30,58,138,0.75)" : "rgba(255,255,255,0.06)"};transition:all 0.2s;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:16px;font-weight:800;color:#fff;">🤖 专项一：具身机器人友好建筑（R2B）规划舱</span>
-              <span class="tag ${isR2B ? "tag-gold" : "tag-blue"}">${isR2B ? "当前激活" : "点击切换"}</span>
-            </div>
-            <div style="font-size:12px;color:#bfdbfe;margin-top:4px;">梯控 Open-RMF 抢占 · UWB无感门闸 · 水电网补给坞 · 硅基混行空间红线校核</div>
-          </div>
-
-          <div onclick="switchFutureLabMode('pedf')"
-            style="cursor:pointer;padding:13px 16px;border-radius:10px;border:2px solid ${
-              !isR2B ? "#fbbf24" : "rgba(255,255,255,0.22)"
-            };background:${!isR2B ? "rgba(6,95,70,0.78)" : "rgba(255,255,255,0.06)"};transition:all 0.2s;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:16px;font-weight:800;color:#fff;">⚡ 专项二：光储直柔 + 车网互动（PEDF+V2G）设计舱</span>
-              <span class="tag ${!isR2B ? "tag-gold" : "tag-green"}">${!isR2B ? "当前激活" : "点击切换"}</span>
-            </div>
-            <div style="font-size:12px;color:#a7f3d0;margin-top:4px;">BIPV光伏幕墙 · 液冷储能 · DC750V/48V直流直驱 · V2G双向桩与VPP虚拟电厂</div>
-          </div>
+        <!-- 6 席总工智能体驾驶舱矩阵切换器 (3列×2行) -->
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:10px;">
+          ${SIX_SEATS.map((s) => {
+            const act = mode === s.id;
+            return `
+              <div onclick="switchFutureLabMode('${s.id}')"
+                style="cursor:pointer;padding:11px 14px;border-radius:10px;border:2px solid ${
+                  act ? "#fbbf24" : "rgba(255,255,255,0.20)"
+                };background:${act ? s.activeBg : "rgba(255,255,255,0.06)"};transition:all 0.18s;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span style="font-size:14px;font-weight:800;color:#fff;">${s.title}</span>
+                  <span class="tag ${act ? "tag-gold" : "tag-blue"}" style="font-size:10.5px;">${act ? "当前在舱" : "进入驾驶舱"}</span>
+                </div>
+                <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">${s.sub}</div>
+              </div>
+            `;
+          }).join("")}
         </div>
       </div>
 
-      ${isR2B ? renderR2BCockpit(st, r2bRes) : renderPEDFCockpit(st, pedfRes)}
+      ${bodyHtml}
     `;
   }
 
@@ -1071,11 +1084,24 @@ window.QIANJIA_FUTURELAB = (function () {
 
   function mountModule(hooks) {
     appHooks = hooks;
+    if (window.QIANJIA_AGENT_COCKPITS) {
+      window.QIANJIA_AGENT_COCKPITS.registerHandlers(hooks, renderView);
+    }
+
+    const VALID_MODES = ["r2b", "pedf", "isac", "smt", "tco", "redteam"];
+    const MODE_NAMES = {
+      r2b: "① 🤖 具身机器人友好建筑（R2B）规划舱",
+      pedf: "② ⚡ 光储直柔 + 车网互动（PEDF+V2G）设计舱",
+      isac: "③ 📡 通感算全IP底座与零信任安全设计舱",
+      smt: "④ 🛡️ 国标强条与消防合规 SMT 一票否决驾驶舱",
+      tco: "⑤ 💎 千家阳光造价与多城补贴 TCO 精算驾驶舱",
+      redteam: "⑥ 🎯 业主投委会红军挑刺与价值工程驾驶舱"
+    };
 
     window.openFutureLabMode = function (modeKey) {
       const st = appHooks.getState();
       ensureFutureState(st);
-      st.futureMode = modeKey === "pedf" ? "pedf" : "r2b";
+      st.futureMode = VALID_MODES.includes(modeKey) ? modeKey : "r2b";
       appHooks.saveState();
       if (typeof window.appNav === "function") {
         window.appNav("futurelab");
@@ -1083,20 +1109,17 @@ window.QIANJIA_FUTURELAB = (function () {
         renderView();
         appHooks.applyI18n();
       }
+      appHooks.toast("已进入【" + MODE_NAMES[st.futureMode] + "】");
     };
 
     window.switchFutureLabMode = function (modeKey) {
       const st = appHooks.getState();
       ensureFutureState(st);
-      st.futureMode = modeKey === "pedf" ? "pedf" : "r2b";
+      st.futureMode = VALID_MODES.includes(modeKey) ? modeKey : "r2b";
       appHooks.saveState();
       renderView();
       appHooks.applyI18n();
-      appHooks.toast(
-        st.futureMode === "r2b"
-          ? "已切换至【🤖 具身机器人友好建筑（R2B）规划设计舱】"
-          : "已切换至【⚡ 光储直柔 + 车网互动（PEDF+V2G）微电网设计舱】"
-      );
+      appHooks.toast("已切换至【" + MODE_NAMES[st.futureMode] + "】");
     };
 
     window.loadR2BPreset = function (key) {
@@ -1165,47 +1188,27 @@ window.QIANJIA_FUTURELAB = (function () {
       ensureFutureState(st);
       const lang = appHooks.getLang();
       const tFn = appHooks.t;
-      const isR2B = st.futureMode === "r2b";
-      const res = isR2B ? calculateR2B(st.r2bForm) : calculatePEDF(st.pedfForm);
+      const mode = st.futureMode || "r2b";
+      const EXTRA = window.QIANJIA_AGENT_COCKPITS;
+      let body = "";
+      let rawTitle = MODE_NAMES[mode] + " — 专项审查与工程报告书";
 
-      const bomText = res.bomItems
-        .map(
-          (it, i) =>
-            `${i + 1}. [${it.code}] ${tFn(it.name, lang)} | ${tFn(it.brandLine, lang)} | ${it.qty}${tFn(it.unit, lang)} × ¥${it.unitPrice} = ¥${(it.subtotalYuan / 10000).toFixed(2)}${tFn("万元", lang)} (${tFn(it.standard, lang)})`
-        )
-        .join("\n");
+      if (mode === "r2b" || mode === "pedf") {
+        const isR2B = mode === "r2b";
+        const res = isR2B ? calculateR2B(st.r2bForm) : calculatePEDF(st.pedfForm);
+        const bomText = res.bomItems
+          .map(
+            (it, i) =>
+              `${i + 1}. [${it.code}] ${tFn(it.name, lang)} | ${tFn(it.brandLine, lang)} | ${it.qty}${tFn(it.unit, lang)} × ¥${it.unitPrice} = ¥${(it.subtotalYuan / 10000).toFixed(2)}${tFn("万元", lang)} (${tFn(it.standard, lang)})`
+          )
+          .join("\n");
+        body = isR2B
+          ? `========================================================================\n${tFn("《千家智建 · 席位1：具身机器人友好建筑（R2B）前置规划与机电接口设计书》", lang)}\n========================================================================\n- ${tFn("项目名称：", lang)}${tFn(res.input.buildingName, lang)}（${res.input.areaSqm.toLocaleString()} ㎡ · ${res.input.floors}F）\n- ${tFn("R2B 空间友好度综合得分：", lang)}${res.metrics.readinessScore} / 100（${tFn(res.metrics.grade, lang)}）\n- ${tFn("前置预留总造价：", lang)}¥${res.metrics.preBuriedCapexWan} ${tFn("万元（免除后期破拆返工损失", lang)} ¥${res.metrics.savedReworkWan} ${tFn("万元）", lang)}\n\n${bomText}\n========================================================================`
+          : `========================================================================\n${tFn("《千家智建 · 席位2：光储直柔（PEDF）+ 车网互动（V2G）微电网专项设计书》", lang)}\n========================================================================\n- ${tFn("项目名称：", lang)}${tFn(res.input.buildingName, lang)}（${res.input.areaSqm.toLocaleString()} ㎡）\n- ${tFn("年度四维综合收益合计：", lang)}¥${res.metrics.totalAnnualBenefitWan} ${tFn("万元/年 | 静态回收期", lang)} ${res.metrics.staticPaybackYears} ${tFn("年", lang)}\n\n${bomText}\n========================================================================`;
+      } else if (EXTRA) {
+        body = EXTRA.buildExtraReport(mode, st, tFn, lang);
+      }
 
-      const body = isR2B
-        ? `========================================================================
-${tFn("《千家智建 · 具身机器人友好建筑（R2B）前置规划与机电接口设计书》", lang)}
-========================================================================
-- ${tFn("项目名称：", lang)}${tFn(res.input.buildingName, lang)}（${res.input.areaSqm.toLocaleString()} ㎡ · ${res.input.floors}F · ${res.input.elevators}${tFn("部电梯", lang)}）
-- ${tFn("R2B 空间友好度综合得分：", lang)}${res.metrics.readinessScore} / 100（${tFn(res.metrics.grade, lang)}）
-- ${tFn("核定常驻具身机器人编制：", lang)}${res.metrics.totalBots} ${tFn("台（折算每年替代重复性后勤人力成本", lang)} ¥${res.metrics.annualLaborSavedWan} ${tFn("万元/年）", lang)}
-- ${tFn("关键机电预留规模：标准层水电网一体补给坞", lang)} ${res.metrics.dockingBays} ${tFn("座 + UWB无感门闸", lang)} ${res.metrics.autoDoorNodes} ${tFn("处 + Wi-Fi 7 高密点位", lang)} ${res.metrics.wifi7Aps} ${tFn("个", lang)}
-- ${tFn("前置预留总造价：", lang)}¥${res.metrics.preBuriedCapexWan} ${tFn("万元（免除后期破拆返工损失", lang)} ¥${res.metrics.savedReworkWan} ${tFn("万元）", lang)}
-
-${tFn("专项工程配置清单：", lang)}
-------------------------------------------------------------------------
-${bomText}
-========================================================================`
-        : `========================================================================
-${tFn("《千家智建 · 光储直柔（PEDF）+ 车网互动（V2G）微电网专项设计书》", lang)}
-========================================================================
-- ${tFn("项目名称：", lang)}${tFn(res.input.buildingName, lang)}（${res.input.areaSqm.toLocaleString()} ㎡）
-- ${tFn("光伏+BIPV装机与绿电产出：", lang)}${res.metrics.totalPvKwp} kWp | ${tFn("年发电", lang)} ${res.metrics.annualPvWanKwh} ${tFn("万kWh + 直流免逆变多省", lang)} ${res.metrics.dcSavedWanKwh} ${tFn("万kWh", lang)}
-- ${tFn("液冷储能与V2G虚拟电厂削峰能力：", lang)}${res.input.bessKwh} kWh ${tFn("储能 +", lang)} ${res.metrics.v2gPiles} ${tFn("台双向V2G桩 → 总柔性削峰容量", lang)} ${res.metrics.totalPeakShavingKw} kW
-- ${tFn("年度四维综合收益合计：", lang)}¥${res.metrics.totalAnnualBenefitWan} ${tFn("万元/年（绿电自给率", lang)} ${res.metrics.selfGreenRatioPct}%，${tFn("年减碳", lang)} ${res.metrics.co2ReducedTon} tCO2e）
-- ${tFn("系统总投资与回收期：", lang)}¥${res.metrics.totalCapexWan} ${tFn("万元 | 静态回收期", lang)} ${res.metrics.staticPaybackYears} ${tFn("年 | 10年净收益", lang)} ¥${res.metrics.tenYearNetProfitWan} ${tFn("万元", lang)}
-
-${tFn("微电网核心装备清单：", lang)}
-------------------------------------------------------------------------
-${bomText}
-========================================================================`;
-
-      const rawTitle = isR2B
-        ? res.input.buildingName + " — R2B具身机器人友好建筑专项设计书"
-        : res.input.buildingName + " — 光储直柔与V2G微电网专项设计书";
       const modalTitleEl = document.getElementById("docModalTitle");
       if (modalTitleEl) {
         modalTitleEl.textContent = tFn(rawTitle, lang);
@@ -1220,12 +1223,12 @@ ${bomText}
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = "1000home_FutureLab_" + st.futureMode.toUpperCase() + "_" + lang + ".txt";
+          a.download = "1000home_AgentCockpit_" + mode.toUpperCase() + "_" + lang + ".txt";
           document.body.appendChild(a);
           a.click();
           a.remove();
           URL.revokeObjectURL(url);
-          appHooks.toast("已下载当前语言 (" + lang + ") 下一代智慧建筑专项设计书！");
+          appHooks.toast("已下载当前语言 (" + lang + ") 总工智能体专项报告书！");
         };
       }
       const modal = document.getElementById("docModal");
@@ -1238,80 +1241,100 @@ ${bomText}
       ensureFutureState(st);
       const lang = appHooks.getLang();
       const tFn = appHooks.t;
-      const isR2B = st.futureMode === "r2b";
-      const res = isR2B ? calculateR2B(st.r2bForm) : calculatePEDF(st.pedfForm);
+      const mode = st.futureMode || "r2b";
+      const EXTRA = window.QIANJIA_AGENT_COCKPITS;
+      let allRows = [];
 
-      const header = [
-        tFn("子目编码", lang),
-        tFn("工程细目名称", lang),
-        tFn("品牌子产品线与产地标签", lang),
-        tFn("数量", lang),
-        tFn("单位", lang),
-        tFn("综合单价(元)", lang),
-        tFn("合价(万元)", lang),
-        tFn("遵循标准", lang)
-      ];
-      const rows = res.bomItems.map((it) => [
-        it.code,
-        tFn(it.name, lang),
-        tFn(it.brandLine, lang),
-        String(it.qty),
-        tFn(it.unit, lang),
-        String(it.unitPrice),
-        (it.subtotalYuan / 10000).toFixed(2),
-        tFn(it.standard, lang)
-      ]);
-      const csvLines = [header, ...rows]
+      if (mode === "r2b" || mode === "pedf") {
+        const res = mode === "r2b" ? calculateR2B(st.r2bForm) : calculatePEDF(st.pedfForm);
+        allRows = [
+          [tFn("子目编码", lang), tFn("工程细目名称", lang), tFn("品牌子产品线与产地标签", lang), tFn("数量", lang), tFn("单位", lang), tFn("综合单价(元)", lang), tFn("合价(万元)", lang), tFn("遵循标准", lang)],
+          ...res.bomItems.map((it) => [it.code, tFn(it.name, lang), tFn(it.brandLine, lang), String(it.qty), tFn(it.unit, lang), String(it.unitPrice), (it.subtotalYuan / 10000).toFixed(2), tFn(it.standard, lang)])
+        ];
+      } else if (EXTRA) {
+        allRows = EXTRA.buildExtraCsvRows(mode, st, tFn, lang);
+      }
+
+      const csvLines = allRows
         .map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(","))
         .join("\r\n");
       const blob = new Blob(["\uFEFF" + csvLines], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "1000home_FutureLab_" + st.futureMode.toUpperCase() + "_BOM_" + lang + ".csv";
+      a.download = "1000home_AgentCockpit_" + mode.toUpperCase() + "_" + lang + ".csv";
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      appHooks.toast("已导出当前语言 (" + lang + ") 下一代专项工程 CSV 配置表！");
+      appHooks.toast("已导出当前语言 (" + lang + ") 总工智能体 CSV 明细账本！");
     };
 
     window.launchFutureLabRfx = function () {
       const st = appHooks.getState();
       ensureFutureState(st);
-      const isR2B = st.futureMode === "r2b";
-      const res = isR2B ? calculateR2B(st.r2bForm) : calculatePEDF(st.pedfForm);
-      const totalWan = isR2B ? res.metrics.preBuriedCapexWan : res.metrics.totalCapexWan;
+      const mode = st.futureMode || "r2b";
+      const EXTRA = window.QIANJIA_AGENT_COCKPITS;
+      if (EXTRA) EXTRA.ensureExtraState(st);
+
+      let projName = "成都高新区交子数智科创总部大厦";
+      let totalWan = 131.26;
+      let note = "经千家智建六席总工智能体并行会审通过（Z3 SMT 零强条违背 + 红军 VE 挤水分核准）。";
+      if (mode === "r2b") {
+        const r = calculateR2B(st.r2bForm);
+        projName = r.input.buildingName + "（席位1：R2B具身机器人友好建筑前置工程）";
+        totalWan = r.metrics.preBuriedCapexWan;
+        note = "须原生兼容 ROS2 Open-RMF 多机器人乘梯与门闸标准，并完成清洁间嵌入式上下水DC48V充电坞施工。";
+      } else if (mode === "pedf") {
+        const r = calculatePEDF(st.pedfForm);
+        projName = r.input.buildingName + "（席位2：PEDF光储直柔+V2G微电网工程）";
+        totalWan = r.metrics.totalCapexWan;
+        note = "须严格执行 GB/T 51309 建筑光储直柔设计规范，具备 OpenADR 3.0 城市虚拟电厂毫秒级并网响应能力。";
+      } else if (mode === "isac" && EXTRA) {
+        const r = EXTRA.calculateISAC(st.isacForm);
+        projName = r.input.buildingName + "（席位3：Wi-Fi 7/SPE通感算与国密零信任底座）";
+        totalWan = r.metrics.netEquivalentCapexWan;
+        note = "采用 IEEE 802.3cg 单对以太网替代传统 RS485，并满足 GM/T 0028 国密二级与等保2.0三级四域微隔离。";
+      } else if (mode === "smt" && EXTRA) {
+        const r = EXTRA.calculateSMT(st.smtState);
+        projName = "国标强条与消防生命安全 CEGIS 合规增补工程";
+        totalWan = r.fixTotalWan || 69.8;
+        note = "严格执行 GB 55024-2022、GB 55015-2021 与 GB 50116 强条形式化清标要求，杜绝非耐火混线与PoE功率虚标。";
+      } else if (mode === "tco" && EXTRA) {
+        const r = EXTRA.calculateTCO(st.tcoForm);
+        projName = "千家阳光开放协议优选总包（扣减补贴后净首购）";
+        totalWan = r.openPlan.netCapexWan;
+        note = "要求全线采用 BACnet-SC/KNX/Matter 原生开放协议，严禁私有协议锁死后期扩容接口费。";
+      } else if (mode === "redteam" && EXTRA) {
+        const r = EXTRA.calculateRedTeam(st.redTeamForm);
+        projName = "经甲方投委会红军挑刺官 VE 瘦身核准总包标段";
+        totalWan = r.metrics.netCapexAfterSubWan;
+        note = "已砍除 ¥" + r.metrics.veSavedWan + " 万无收益炫技大屏泡沫，核心冷热源群控与安全强条 100% 锁定。";
+      }
 
       st.matchmakingList.unshift({
-        rfxId: "RFX-NEXT-" + Math.floor(100 + Math.random() * 899),
+        rfxId: "RFX-6AGENT-" + Math.floor(100 + Math.random() * 899),
         linkedQuoteId: "Q-COM-FLG",
-        projectName:
-          res.input.buildingName +
-          (isR2B ? "（R2B具身机器人友好建筑前置工程）" : "（PEDF光储直柔+V2G微电网专项工程）"),
-        industry: isR2B ? "下一代 R2B 硅基友好建筑专项" : "下一代 PEDF 光储直柔虚拟电厂专项",
-        city: res.input.city || "成都",
-        ownerOrg: st.user && st.user.loggedIn ? st.user.org : res.input.buildingName + "筹建指挥部",
+        projectName: projName,
+        industry: MODE_NAMES[mode] || "六席总工AI驾驶舱核准标段",
+        city: "成都 / 广州",
+        ownerOrg: st.user && st.user.loggedIn ? st.user.org : "项目投委会与总工办联合工作组",
         createdAt: new Date().toLocaleString("zh-CN", { hour12: false }),
         deadline: "2026-12-31 18:00",
-        budgetEstimate: "阳光核定专项工程预算 ¥" + totalWan + " 万元",
-        invitedBrands: isR2B
-          ? ["深圳达实", "霍尼韦尔", "海康威视", "康普 (CommScope)", "视声智能"]
-          : ["施耐德电气", "海尔智能楼宇", "河东科技 (HDL)", "视声智能"],
+        budgetEstimate: "阳光核定专项工程净预算 ¥" + totalWan + " 万元",
+        invitedBrands: ["施耐德电气", "霍尼韦尔", "海尔智能楼宇", "康普 (CommScope)", "海康威视", "深圳达实", "河东科技 (HDL)", "视声智能"],
         invitedIntegrators: [
           "千家智建成都高新总部·未来建筑标准联合体（鞠总/冯总团队）",
           "佳都科技集团股份有限公司",
           "深圳达实智能股份有限公司"
         ],
-        specialNote: isR2B
-          ? "须原生兼容 ROS2 Open-RMF 多机器人乘梯与门闸标准，并完成清洁间嵌入式上下水DC48V充电坞施工。"
-          : "须严格执行 GB/T 51309 建筑光储直柔设计规范，具备 OpenADR 3.0 城市虚拟电厂毫秒级并网响应能力。",
-        status: "开放响应中（下一代旗舰创新标段）",
+        specialNote: note,
+        status: "开放响应中（六席总工Agent联席签章标段）",
         responses: []
       });
       appHooks.saveState();
       if (typeof window.appNav === "function") window.appNav("matchmaking");
-      appHooks.toast("已将下一代智慧建筑专项需求推送至【项目需求对接】大厅！");
+      appHooks.toast("已将【" + MODE_NAMES[mode] + "】核定标段推送至项目需求对接大厅！");
     };
   }
 

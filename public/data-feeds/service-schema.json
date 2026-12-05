@@ -378,8 +378,8 @@
     },
     {
       "name": "design_nextgen_r2b_pedf_architecture",
-      "title": "未来十年 R2B 具身机器人建筑与 PEDF+V2G 微电网规划",
-      "description": "面向未来十年智慧建筑前置标准：支持 mode=r2b（核算整楼硅基机器人编制、Open-RMF梯控网关、UWB门闸、水电网补给坞及免返工收益）或 mode=pedf（核算屋顶/BIPV光伏、液冷储能、DC750V/48V直流母线、车库V2G双向桩与虚拟电厂VPP收益及BOM）。",
+      "title": "六席总工 AI 智能体设计舱与驾驶舱调用接口",
+      "description": "统一调用千家智建六席总工 Agent 驾驶舱：mode 支持 r2b(机器人友好建筑)、pedf(光储直柔V2G)、isac(Wi-Fi 7/SPE通感算零信任底座)、smt(Z3国标强条一票否决审查)、tco(38.6万套底库10年TCO与补贴精算)、redteam(业主投委会红军VE砍削与IRR压力测试)。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -387,9 +387,13 @@
             "type": "string",
             "enum": [
               "r2b",
-              "pedf"
+              "pedf",
+              "isac",
+              "smt",
+              "tco",
+              "redteam"
             ],
-            "description": "规划模式：r2b(具身机器人友好建筑) 或 pedf(光储直柔+V2G微电网)"
+            "description": "六席总工Agent席位模式"
           },
           "preset": {
             "type": "string",
@@ -422,7 +426,7 @@
       }
     }
   ],
-  "version": "6.0.0",
+  "version": "7.0.0",
   "existingBuildingRetrofitBenchmark": {
     "caseName": "华北某市级政务中心12层政府综合办公大楼",
     "areaSqm": 28000,
