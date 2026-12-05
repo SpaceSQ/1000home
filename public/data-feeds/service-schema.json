@@ -69,5 +69,16 @@
         "quotedAmount"
       ]
     }
-  ]
+  ],
+  "tools": [],
+  "version": "5.0.0",
+  "existingBuildingRetrofitBenchmark": {
+    "caseName": "华北某市级政务中心12层政府综合办公大楼",
+    "areaSqm": 28000,
+    "floors": 12,
+    "builtYear": 2011,
+    "comprehensiveEnergySavingRatePct": 28,
+    "annualCostSavedWanCNY": 66.64,
+    "staticPaybackYears": 2.64
+  }
 }

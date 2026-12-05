@@ -75,6 +75,9 @@
         <button class="nav-btn" data-view="connector" onclick="appNav('connector')">
           智能体/MCP接口 <span class="nav-badge emerald">实时连接</span>
         </button>
+        <button class="nav-btn" data-view="retrofit" onclick="appNav('retrofit')">
+          现有建筑节能降碳估算 <span class="nav-badge emerald">28%实例</span>
+        </button>
         <button class="nav-btn" data-view="pricing" onclick="appNav('pricing')">
           会员订阅 <span class="nav-badge gold">$5,000/年</span>
         </button>
@@ -104,6 +107,7 @@
               <button class="btn btn-primary btn-lg" onclick="appNav('studio')">⚡ 在线提交项目需求 · 免费获取设计方案</button>
               <button class="btn btn-gold btn-lg" onclick="appNav('quotes')">📋 审阅 12 份详细产品报价清单 (220项明细)</button>
               <button class="btn btn-emerald btn-lg" onclick="appNav('connector')">🔌 大模型 / MCP 智能体专用接口</button>
+              <button class="btn btn-lg" style="background:linear-gradient(135deg,#0d9488,#047857);color:#fff;box-shadow:0 2px 10px rgba(13,148,136,0.35);" onclick="appNav('retrofit')">🌿 现有建筑节能降碳空间估算</button>
             </div>
             <div class="stats-strip">
               <div class="stat-item"><strong>26 年</strong><span>千家智客行业深耕 (1998–2026)</span></div>
@@ -208,6 +212,21 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 首页：现有建筑节能降碳空间估算快捷展示卡（内置北方12层政府办公大楼28%标杆实例） -->
+      <div class="card" style="margin-bottom:24px;border-left:5px solid #059669;background:linear-gradient(95deg,#f0fdf4 0%,#ffffff 62%);">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="tag tag-green">🌿 既有存量建筑 AI 诊断新模块</span>
+              <span class="tag tag-gold">★ 标杆示范：北方区域 12 层政府办公大楼 · 综合节能率 28.0% · 年省能源费 ¥66.64 万元</span>
+            </div>
+            <h3 class="card-title">现有建筑节能降碳空间估算与实施顾问中心</h3>
+            <p class="section-subtitle">录入建筑地点、面积、楼层、功能、始建年度、现有智能化系统及当前能耗费用，组合勾选 ≥2 项改造措施，自动核算节电/节热/降碳下降空间、费用节省金额比例及直接招采 / 合同能源管理（EMC）全套实施建议</p>
+          </div>
+          <button class="btn btn-emerald" onclick="appNav('retrofit')">进入节能降碳估算器 →</button>
         </div>
       </div>
 
@@ -486,6 +505,11 @@
     <!-- ==================== 新增频道 7：大模型与智能体 / MCP 专用调用接口与接入引导 ==================== -->
     <section id="view-connector" class="view-section">
       <div id="connectorHubRoot"></div>
+    </section>
+
+    <!-- ==================== 新增频道 8：现有建筑节能降碳空间估算与实施顾问 ==================== -->
+    <section id="view-retrofit" class="view-section">
+      <div id="retrofitModuleRoot"></div>
     </section>
 
     <!-- ==================== 频道 8：会员订阅与年费购买中心 ($5,000/年) ==================== -->

@@ -115,6 +115,36 @@ window.QIANJIA_CONNECTOR = (function () {
         quoted_amount: "¥236.00 万元（含税及3年驻场联调质保）",
         lang: "zh-CN"
       }
+    },
+    {
+      name: "estimate_existing_building_retrofit",
+      title: "现有建筑节能降碳空间与EMC效益估算",
+      description: "输入既有建筑气候区、面积(㎡)、楼层、建筑功能、始建年度、既有智能系统现状、年用电量(万kWh)、采暖热耗(GJ)与年能源费用(万元)，以及至少2项节能改造措施(M1-M6)，自动核算节能率、降碳量、年省费用及直接采购/合同能源管理(EMC)实施建议。",
+      inputSchema: {
+        type: "object",
+        properties: {
+          preset: { type: "string", enum: ["north_gov_12f", "south_office_26f", "west_hospital_16f"], description: "预设实例标识(默认北方12层政府办公楼28%实例)" },
+          area_sqm: { type: "number", description: "建筑面积(㎡)" },
+          floors: { type: "number", description: "建筑层数" },
+          built_year: { type: "number", description: "始建投运年度" },
+          annual_elec_wan_kwh: { type: "number", description: "当前年用电量(万kWh)" },
+          annual_heat_gj: { type: "number", description: "当前冬季供暖热耗(GJ)" },
+          annual_cost_wan: { type: "number", description: "当前年度能源总费用(万元)" },
+          measures: { type: "array", items: { type: "string" }, description: "勾选改造措施代码数组(至少2项，如 M1,M2,M3,M4)" },
+          lang: { type: "string", description: "返回语言代码 (支持10语种)" }
+        }
+      },
+      sampleArgs: {
+        preset: "north_gov_12f",
+        area_sqm: 28000,
+        floors: 12,
+        built_year: 2011,
+        annual_elec_wan_kwh: 245,
+        annual_heat_gj: 7200,
+        annual_cost_wan: 238,
+        measures: ["M1", "M2", "M3", "M4"],
+        lang: "zh-CN"
+      }
     }
   ];
 
@@ -304,6 +334,19 @@ window.QIANJIA_CONNECTOR = (function () {
         status: "ACCEPTED_REALTIME",
         message: "已通过千家智建 MCP 实时接口写入【项目需求对接】大厅并同步通知关联方"
       };
+    } else if (toolName === "estimate_existing_building_retrofit") {
+      const RET = window.QIANJIA_RETROFIT;
+      const basePreset = (RET && RET.PRESETS[args.preset || "north_gov_12f"]) || RET.PRESETS.north_gov_12f;
+      const calcInput = Object.assign({}, basePreset, {
+        areaSqm: args.area_sqm || basePreset.areaSqm,
+        floors: args.floors || basePreset.floors,
+        builtYear: args.built_year || basePreset.builtYear,
+        annualElecWanKwh: args.annual_elec_wan_kwh !== undefined ? args.annual_elec_wan_kwh : basePreset.annualElecWanKwh,
+        annualHeatGj: args.annual_heat_gj !== undefined ? args.annual_heat_gj : basePreset.annualHeatGj,
+        annualCostWan: args.annual_cost_wan !== undefined ? args.annual_cost_wan : basePreset.annualCostWan,
+        selectedMeasures: Array.isArray(args.measures) && args.measures.length >= 2 ? args.measures : basePreset.selectedMeasures
+      });
+      payload = RET.calculateRetrofit(calcInput);
     } else {
       return {
         ok: false,
